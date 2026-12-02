@@ -56,7 +56,7 @@ app/
   clasico/      Versión clásica del portafolio (ruta /clasico)
   layout.tsx    Metadatos y estructura base
 cv/             Código fuente del CV (HTML) para generar el PDF
-public/         Archivos públicos: el CV en PDF, la foto, las capturas y los certificados
+public/         Archivos públicos: el CV en PDF, las capturas y los certificados
   webs/constant/  Página principal (plantilla Constant de Vuesax adaptada)
 ```
 

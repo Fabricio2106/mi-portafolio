@@ -1,5 +1,4 @@
 import { ArrowRight, Download } from "lucide-react";
-import Image from "next/image";
 
 export default function Hero() {
   return (
@@ -47,16 +46,6 @@ export default function Hero() {
             </a>
           </div>
         </div>
-
-        <Image
-          src="/foto-perfil.jpg"
-          alt="Foto de Fabricio Orihuela Figueroa"
-          width={800}
-          height={800}
-          sizes="(min-width: 768px) 288px, 176px"
-          priority
-          className="size-44 shrink-0 rounded-full border-2 border-acento/70 object-cover shadow-[0_0_60px_rgba(239,68,68,0.25)] md:size-72"
-        />
       </div>
     </section>
   );
