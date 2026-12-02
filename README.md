@@ -11,7 +11,12 @@ Soy un desarrollador web Full Stack de 22 años y actualmente trabajo en Hannah 
 - Habilidades agrupadas por categoría, con iconos.
 - Contacto por WhatsApp, correo, LinkedIn y GitHub.
 - CV descargable en PDF.
-- Diseño responsive, con navegación por teclado y buenas puntuaciones en Lighthouse (accesibilidad, buenas prácticas y SEO: 100).
+- Diseño responsive, con navegación por teclado. La página principal saca 100 en accesibilidad, buenas prácticas y SEO en Lighthouse.
+
+## Cómo está armado el sitio
+
+- **Página principal (`/`):** una adaptación de la plantilla *Constant* de [Vuesax](https://vuesax.com), con mis datos. Es un sitio estático que vive en `public/webs/constant/` y se muestra en la raíz gracias a una regla de `next.config.ts`. Carga sus componentes visuales desde `vuesax.com` y sus fuentes desde Fontshare, así que necesita conexión a internet.
+- **Versión clásica (`/clasico`):** el portafolio anterior, hecho con componentes de React y Tailwind. Se mantiene accesible, pero sin indexar en buscadores.
 
 ## Tecnologías
 
@@ -45,13 +50,14 @@ Luego abre [http://localhost:3000](http://localhost:3000) en el navegador.
 
 ```
 app/
-  components/   Secciones de la página (Navbar, Hero, About, Projects, Skills, Contact, Footer)
+  components/   Secciones de la versión clásica (Navbar, Hero, About, Projects, Skills, Contact, Footer)
   data/         Datos de contacto
   globals.css   Colores, fuentes y animaciones
+  clasico/      Versión clásica del portafolio (ruta /clasico)
   layout.tsx    Metadatos y estructura base
-  page.tsx      Página principal
 cv/             Código fuente del CV (HTML) para generar el PDF
-public/         Archivos públicos, como el CV en PDF
+public/         Archivos públicos: el CV en PDF, la foto, las capturas y los certificados
+  webs/constant/  Página principal (plantilla Constant de Vuesax adaptada)
 ```
 
 ## Contacto
