@@ -4,6 +4,17 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // La versión Vuesax vive en public/webs/constant/ y es un sitio estático aparte.
+  // Sin esto, Next quita la barra final y se rompen las rutas relativas de esa página.
+  skipTrailingSlashRedirect: true,
+  async rewrites() {
+    return [
+      {
+        source: "/webs/:path*/",
+        destination: "/webs/:path*/index.html",
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

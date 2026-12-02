@@ -1,0 +1,40 @@
+/* Ajustes propios sobre la plantilla Constant de Vuesax (no se toca su CSS original). */
+
+/* Color de acento: el rojo del portafolio, en lugar del azul de la plantilla. */
+body.constant {
+  --acc: #ef4444;
+}
+/* Secciones de tono claro: un rojo más oscuro para que se lea bien sobre el papel. */
+body.constant[data-tone="paper"] {
+  --acc: #d12a2a;
+}
+
+/* Dos lugares donde la plantilla escribe el azul directamente, sin pasar por la variable. */
+.k-menu__a .k__mono,
+.hero__t em {
+  color: #ef4444;
+}
+
+/* La marca del pie tiene 8 letras en vez de 6: se reduce para que no se desborde. */
+.ft__mark {
+  font-size: min(21vw, 340px);
+}
+
+/* Enlaces de contacto, dentro de la tarjeta que antes ocupaba el formulario. */
+.ct__links {
+  gap: 22px;
+}
+.ct__links .k-link {
+  align-self: flex-start;
+  font-size: clamp(20px, 2vw, 28px);
+}
+
+/* Enlaces "Ver demo" / "Ver código" y "Ver certificado". */
+.wl__facts .k-link {
+  margin-right: 24px;
+}
+.proc__step .k-link {
+  align-self: flex-start;
+  margin-top: 10px;
+  font-size: 14px;
+}
