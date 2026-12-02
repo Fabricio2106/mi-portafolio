@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Sitio estático de Vuesax (plantilla Constant), ya compilado: no es código propio.
+    "public/webs/**",
   ]),
 ]);
 
