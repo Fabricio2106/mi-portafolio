@@ -38,3 +38,20 @@ body.constant[data-tone="paper"] {
   margin-top: 10px;
   font-size: 14px;
 }
+
+/* Foto de perfil en "Sobre mí". */
+.about__photo {
+  display: block;
+  width: 120px;
+  height: 120px;
+  margin: 28px 0 8px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--acc);
+}
+
+/* Las palabras aún no "leídas" del párrafo de Sobre mí empiezan al 50 % (en vez del 13 %)
+   para que el texto cumpla el contraste mínimo; el efecto de iluminarse al leer se mantiene. */
+.about__big span {
+  opacity: clamp(.5, calc(var(--p) * (var(--n) + 8) - var(--k)), 1);
+}

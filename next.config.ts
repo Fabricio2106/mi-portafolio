@@ -8,12 +8,22 @@ const nextConfig: NextConfig = {
   // Sin esto, Next quita la barra final y se rompen las rutas relativas de esa página.
   skipTrailingSlashRedirect: true,
   async rewrites() {
-    return [
-      {
-        source: "/webs/:path*/",
-        destination: "/webs/:path*/index.html",
-      },
-    ];
+    return {
+      // La página principal (/) muestra la versión Vuesax, sin cambiar la dirección.
+      // La versión anterior del portafolio quedó en /clasico.
+      beforeFiles: [
+        {
+          source: "/",
+          destination: "/webs/constant/index.html",
+        },
+      ],
+      afterFiles: [
+        {
+          source: "/webs/:path*/",
+          destination: "/webs/:path*/index.html",
+        },
+      ],
+    };
   },
   turbopack: {
     rules: {
