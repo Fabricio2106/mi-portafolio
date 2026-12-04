@@ -17,7 +17,7 @@ Soy un desarrollador web Full Stack de 22 años y actualmente trabajo en Hannah 
 
 - **Página principal (`/`):** una adaptación de la plantilla *Constant* de [Vuesax](https://vuesax.com), con mis datos. Es un sitio estático que vive en `public/webs/constant/` y se muestra en la raíz gracias a una regla de `next.config.ts`. Carga sus componentes visuales desde `vuesax.com` y sus fuentes desde Fontshare, así que necesita conexión a internet.
 - **Proyectos (`/proyectos` y `/proyectos/<nombre>`):** una página de detalle por proyecto, con lo que incluye, su stack, su demo y su código. Los datos salen de un solo archivo, `app/data/proyectos.ts`: para agregar un proyecto basta una entrada nueva y su captura en `public/proyectos/`.
-- **Visor de demos (`/demos/<nombre>`):** muestra la demo en línea de cada proyecto dentro del portafolio, en un iframe, con un selector de computadora o celular, un aviso sobre los datos y un botón para abrirla en otra pestaña. Las demos son los sistemas reales, desplegados aparte en Vercel, así que los datos que se creen en ellas se guardan de verdad.
+- **Visor de demos (`/demos/<nombre>`):** muestra la demo en línea de cada proyecto dentro del portafolio, en un iframe, con un selector de computadora o celular, un aviso sobre los datos y un botón para abrirla en otra pestaña. Las demos son copias de los sistemas con datos ficticios y sin servidor (ver `demos-src/README.md`): no guardan nada y, al recargar, vuelven a su estado inicial. El visor ofrece botones «Entrar como…» con cuentas de prueba.
 - **Versión clásica (`/clasico`):** el portafolio anterior, hecho con componentes de React y Tailwind. Se mantiene accesible, pero sin indexar en buscadores.
 
 ## Tecnologías

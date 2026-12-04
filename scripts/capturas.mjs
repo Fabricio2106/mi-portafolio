@@ -5,7 +5,8 @@
 //
 // Por cada proyecto abre su demo (public/demo-apps/<slug>/) en un navegador sin ventana, con un
 // servidor local propio, y guarda public/proyectos/<slug>.png y .webp (1280 × 720). Como las demos
-// parten siempre de los mismos datos ficticios, la captura sale igual cada vez.
+// parten siempre de los mismos datos ficticios, la captura sale igual cada vez. Si un proyecto indica
+// `capturaComo`, la captura es de la pantalla de esa cuenta de prueba en lugar del inicio de la demo.
 //
 // Requiere un navegador basado en Chromium (Chrome o Edge). Si no lo encuentra, indicar su ruta:
 //   CHROME_PATH="C:/ruta/a/chrome.exe" npm run capturas
@@ -84,7 +85,21 @@ try {
     pagina.on("pageerror", (e) => errores.push(e.message));
     try {
       await pagina.goto(`http://localhost:${PUERTO}${p.demo}`, { waitUntil: "networkidle0", timeout: 30000 });
+      // Si el proyecto lo pide, entra con una cuenta de prueba (como el visor) y fotografía su pantalla.
+      const cuenta = p.cuentasDemo?.find((c) => c.rol === p.capturaComo);
+      if (cuenta) {
+        await pagina.evaluate((correo, destino) => {
+          globalThis.__demo.entrar(correo);
+          history.pushState({}, "", destino);
+          dispatchEvent(new PopStateEvent("popstate"));
+        }, cuenta.correo, p.demo + cuenta.ruta);
+      }
       await pagina.evaluate(() => document.fonts.ready);
+      // Donde la demo muestra su propia dirección (como el enlace del evento), se escribe la del sitio publicado.
+      await pagina.evaluate((local, publicada) => {
+        const nodos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n = nodos.nextNode(); n; n = nodos.nextNode()) n.nodeValue = n.nodeValue.replaceAll(local, publicada);
+      }, `http://localhost:${PUERTO}`, "https://fabricio-orihuela.vercel.app");
       await espera(2500); // deja terminar las animaciones de entrada
       const png = await pagina.screenshot({ type: "png" });
       await fs.promises.writeFile(path.join(salida, `${p.slug}.png`), await sharp(png).png({ compressionLevel: 9 }).toBuffer());

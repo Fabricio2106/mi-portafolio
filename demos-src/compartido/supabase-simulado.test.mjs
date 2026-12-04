@@ -196,6 +196,18 @@ test("__demo.entrar inicia sesión sin contraseña y avisa a los oyentes", async
   assert.ok(eventos.includes("SIGNED_IN"));
 });
 
+test("compartirPestanas: una pestaña nueva recibe los datos de la que ya estaba abierta", async () => {
+  const config = { nombre: "pestanas", version: 1, compartirPestanas: true };
+  const a = nuevo(config);
+  await a.cliente.from("pedidos").insert([{ id_usuario: "u1", total: 99 }]);
+  const b = nuevo(config); // pestaña nueva: pide los datos a la primera
+  assert.equal((await b.cliente.from("pedidos").select("*")).data.length, 3);
+  await b.cliente.from("pedidos").insert([{ id_usuario: "u1", total: 5 }]); // y los cambios se difunden
+  await new Promise((r) => setTimeout(r, 20));
+  assert.equal((await a.cliente.from("pedidos").select("*")).data.length, 4);
+  assert.equal(almacen.size, 0); // nada se guarda en disco
+});
+
 test("canales: difusión entre canales y cambios de tabla", async () => {
   const { cliente } = nuevo();
   const recibidos = [];

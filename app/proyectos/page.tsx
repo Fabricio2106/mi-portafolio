@@ -17,7 +17,7 @@ export default function PaginaProyectos() {
         <span className="text-acento">(01)</span> Proyectos
       </p>
       <h1 className="mt-4 text-5xl leading-none font-extrabold tracking-tight sm:text-7xl">
-        Dos proyectos,
+        Cinco proyectos,
         <br />
         <span className="text-white/55">hechos con React.</span>
       </h1>

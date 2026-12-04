@@ -33,6 +33,18 @@ const nextConfig: NextConfig = {
           source: "/demo-apps/seblaza/:path*",
           destination: "/demo-apps/seblaza/index.html",
         },
+        {
+          source: "/demo-apps/blu/:path*",
+          destination: "/demo-apps/blu/index.html",
+        },
+        {
+          source: "/demo-apps/cumpleanos/:path*",
+          destination: "/demo-apps/cumpleanos/index.html",
+        },
+        {
+          source: "/demo-apps/losreyes/:path*",
+          destination: "/demo-apps/losreyes/index.html",
+        },
       ],
     };
   },

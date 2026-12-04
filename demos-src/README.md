@@ -19,6 +19,10 @@ es conveniente que cualquier visitante vea o modifique eso.
 - Cada demo tiene su `src/demo/` con las **tablas, los datos de partida y las funciones del servidor**
   reescritas en JavaScript a partir del SQL del sistema real. En `vite.config.js`, un alias cambia
   `@supabase/supabase-js` por el cliente simulado, así que el código de la aplicación casi no cambia.
+- **Proyectos que no usan Supabase** (BLU con `fetch`, De los Reyes con `axios`) llevan en `src/demo/` un
+  servidor simulado que responde en el navegador lo que respondería su API (mismas reglas y mensajes de
+  error, datos ficticios y en memoria). BLU reemplaza la función `api()`; De los Reyes registra un
+  adaptador de `axios`. En ambos, el visor entra con `__demo.entrar(correo)`.
 - **`adaptar.mjs`** (en cada demo) documenta los cambios hechos sobre el código original: ruta base del
   enrutador, datos de la empresa de ejemplo, rutas absolutas a archivos, etc. Se ejecutó una sola vez
   sobre una copia limpia; no es re-ejecutable.
@@ -32,6 +36,13 @@ es conveniente que cualquier visitante vea o modifique eso.
 | Cinerama | Boletería | `boleteria@demo.test` | `demo1234` |
 | Seblaza | Cliente | `cliente@demo.test` | `demo1234` |
 | Seblaza | Administración | `admin@demo.test` | `demo1234` |
+| BLU | Cliente | `cliente@demo.test` | `demo1234` |
+| Registro de invitados | Administración | `admin@demo.test` | `demo1234` |
+| De los Reyes | Administración | `admin@demo.test` | `demo1234` |
+| De los Reyes | Trabajador | `trabajador@demo.test` | `demo1234` |
+
+En BLU, el código de 6 dígitos que el sistema real manda por correo (al crear una cuenta o recuperar la
+contraseña) aparece en un aviso «Correo simulado» dentro de la demo: no sale ningún correo.
 
 ## Comandos
 
@@ -61,4 +72,6 @@ algo en `demos-src/`, hay que correr `npm run demos` y subir también el resulta
 `npm run capturas` abre cada demo con un navegador sin ventana y guarda `public/proyectos/<demo>.png` y
 `.webp` (1280 × 720), las imágenes que usan las páginas de proyectos y la portada. Sale igual cada vez
 porque la demo parte siempre de los mismos datos. Si no encuentra Chrome o Edge: `CHROME_PATH="ruta" npm run capturas`.
-Al agregar un proyecto con demo en `app/data/proyectos.ts`, el script lo toma solo.
+Al agregar un proyecto con demo en `app/data/proyectos.ts`, el script lo toma solo. Si el proyecto indica
+`capturaComo` (rol de una cuenta de prueba), la captura es de la pantalla de esa cuenta en vez del inicio
+(p. ej. el panel de administración).
