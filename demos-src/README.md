@@ -55,3 +55,10 @@ algo en `demos-src/`, hay que correr `npm run demos` y subir también el resulta
 5. Reemplazar cualquier dato real (nombres, teléfonos, correos, fotos de personas).
 6. Agregar la regla de `rewrites` en `next.config.ts` y la entrada (`demo`, `cuentasDemo`, `almacenDemo`)
    en `app/data/proyectos.ts`.
+
+## Capturas de los proyectos
+
+`npm run capturas` abre cada demo con un navegador sin ventana y guarda `public/proyectos/<demo>.png` y
+`.webp` (1280 × 720), las imágenes que usan las páginas de proyectos y la portada. Sale igual cada vez
+porque la demo parte siempre de los mismos datos. Si no encuentra Chrome o Edge: `CHROME_PATH="ruta" npm run capturas`.
+Al agregar un proyecto con demo en `app/data/proyectos.ts`, el script lo toma solo.

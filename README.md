@@ -47,6 +47,8 @@ Luego abre [http://localhost:3000](http://localhost:3000) en el navegador.
 | `npm run build` | Compila el sitio para producción |
 | `npm start` | Sirve la versión compilada |
 | `npm run lint` | Revisa el código con ESLint |
+| `npm run demos` | Compila las demos de `demos-src/` y las copia a `public/demo-apps/` |
+| `npm run capturas` | Genera las capturas de `public/proyectos/` a partir de las demos (necesita Chrome o Edge) |
 
 ## Estructura
 
@@ -60,7 +62,9 @@ app/
   clasico/      Versión clásica del portafolio (ruta /clasico)
   layout.tsx    Metadatos y estructura base
 cv/             Código fuente del CV (HTML) para generar el PDF
-public/         Archivos públicos: el CV en PDF, las capturas y los certificados
+demos-src/      Código de las demos con datos ficticios (ver demos-src/README.md)
+scripts/        construir-demos.mjs y capturas.mjs
+public/         Archivos públicos: el CV en PDF, las capturas, las demos compiladas y los certificados
   webs/constant/  Página principal (plantilla Constant de Vuesax adaptada)
 ```
 
