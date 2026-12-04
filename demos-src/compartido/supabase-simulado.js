@@ -94,6 +94,7 @@ const cumple = (valor, op, esperado) => {
  * @param {object} [config.alInsertar]      { tabla: (fila, ctx) => filaCompleta } para valores por defecto.
  * @param {object} [config.lectura]         { tabla: (fila, ctx) => boolean } hace de reglas RLS al leer.
  * @param {object} [config.rpc]             { nombre: (args, ctx) => resultado } funciones del servidor.
+ * @param {boolean} [config.compartirPestanas]  Si es true, las pestañas abiertas de la demo se comparten los datos (solo en memoria).
  * @param {boolean} [config.persistir]      Si es true, guarda los datos en localStorage. Por defecto no guarda nada:
  *                                          al recargar la página la demo vuelve a los datos iniciales.
  */
@@ -108,6 +109,7 @@ export function crearSupabaseSimulado(config) {
     lectura = {},
     rpc: funciones = {},
     persistir = false,
+    compartirPestanas = false,
   } = config;
 
   const clave = `demo:${nombre}:v${version}`;
@@ -133,7 +135,17 @@ export function crearSupabaseSimulado(config) {
     estado.sesionId = null;
   }
 
+  // Con `compartirPestanas`, las pestañas abiertas de la demo se pasan los datos (sin guardarlos en
+  // ningún lado): sirve, por ejemplo, para abrir el enlace de un evento en otra pestaña.
+  let canalPestanas = null;
+  const idPestana = uuid();
+  const sinSesion = () => {
+    const { sesionId: _sesion, ...resto } = estado;
+    return copia(resto);
+  };
+
   const guardar = () => {
+    canalPestanas?.postMessage({ de: idPestana, tipo: "cambio", estado: sinSesion() });
     if (!persistir) return;
     try {
       localStorage.setItem(clave, JSON.stringify(estado));
@@ -142,6 +154,29 @@ export function crearSupabaseSimulado(config) {
     }
   };
   guardar();
+
+  // Las consultas esperan a este aviso: una pestaña nueva primero pide los datos a las demás.
+  let listo = Promise.resolve();
+  if (compartirPestanas && typeof BroadcastChannel !== "undefined") {
+    canalPestanas = new BroadcastChannel(clave);
+    canalPestanas.unref?.(); // solo Node: no mantiene vivo el proceso
+    listo = new Promise((resolver) => {
+      const plazo = setTimeout(resolver, 250);
+      canalPestanas.addEventListener("message", ({ data: m }) => {
+        if (!m || m.de === idPestana) return;
+        if (m.tipo === "hola") {
+          canalPestanas.postMessage({ de: idPestana, para: m.de, tipo: "cambio", estado: sinSesion() });
+        } else if (m.tipo === "cambio" && (!m.para || m.para === idPestana)) {
+          Object.assign(estado, m.estado);
+          if (m.para === idPestana) {
+            clearTimeout(plazo);
+            resolver();
+          }
+        }
+      });
+      canalPestanas.postMessage({ de: idPestana, tipo: "hola" });
+    });
+  }
 
   const tabla = (nombreTabla) => {
     if (!estado.tablas[nombreTabla]) estado.tablas[nombreTabla] = [];
@@ -295,7 +330,7 @@ export function crearSupabaseSimulado(config) {
       return this;
     }
     then(ok, fallo) {
-      return Promise.resolve()
+      return listo
         .then(() => this.ejecutar())
         .then(ok, fallo);
     }
@@ -432,6 +467,7 @@ export function crearSupabaseSimulado(config) {
 
   const auth = {
     async getSession() {
+      await listo;
       return { data: { session: sesionDe(usuarioActual()) }, error: null };
     },
     async getUser() {
@@ -520,6 +556,7 @@ export function crearSupabaseSimulado(config) {
   const cliente = {
     from: (nombreTabla) => new Consulta(nombreTabla),
     async rpc(nombreFuncion, args = {}) {
+      await listo;
       const f = funciones[nombreFuncion];
       if (!f) {
         return { data: null, error: { code: "PGRST202", message: `Función no disponible en la demo: ${nombreFuncion}` }, status: 404 };

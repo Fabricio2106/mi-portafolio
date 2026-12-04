@@ -1,0 +1,1 @@
+import e,{n as t}from"./Order-DLD8fGgg.js";import{t as n}from"./react-BDJWVEnM.js";var r=n();function i(){return(0,r.jsx)(e,{initialStep:t.PICKUP})}export{i as default};

@@ -57,9 +57,9 @@
     color: #f5f5f4;
   }
   .cuerpo { display: flex; flex: 1; }
-  main { flex: 1; padding: 7mm 9mm 6mm 15mm; }
+  main { flex: 1; padding: 6mm 9mm 4mm 15mm; }
   aside { width: 66mm; padding: 7mm 15mm 6mm 5mm; border-left: 0.3mm solid var(--linea); }
-  section + section { margin-top: 5.5mm; }
+  section + section { margin-top: 4.5mm; }
   h2 {
     font-size: 9.5pt;
     letter-spacing: 1.8pt;
@@ -69,12 +69,14 @@
     border-bottom: 0.3mm solid var(--linea);
     margin-bottom: 3mm;
   }
-  .item + .item { margin-top: 4mm; }
+  .item + .item { margin-top: 3mm; }
   .item .titulo { font-weight: 700; font-size: 10.5pt; }
   .item .lugar { color: var(--suave); }
   .item .fecha { color: var(--suave); font-size: 9pt; }
-  .item p { margin-top: 1.2mm; }
-  .item .tec { margin-top: 1mm; font-size: 8.8pt; color: var(--suave); }
+  .item p { margin-top: 1mm; }
+  .item .tec { margin-top: 0.6mm; font-size: 8.8pt; color: var(--suave); }
+  .proyectos .item + .item { margin-top: 2.6mm; }
+  .proyectos .item p { font-size: 9pt; line-height: 1.35; margin-top: 0.6mm; }
   .perfil { color: #292524; }
   .grupo + .grupo { margin-top: 3.5mm; }
   .grupo h3 { font-size: 9pt; font-weight: 700; margin-bottom: 1mm; }
@@ -123,19 +125,32 @@
         </div>
       </section>
 
-      <section>
+      <section class="proyectos">
         <h2>Proyectos</h2>
         <div class="item">
           <div class="titulo">Venta de entradas de cine</div>
-          <p>Sitio web de cartelera y venta de entradas de cine. Cada compra se registra con sus asientos y el precio lo calcula el servidor. La autenticación, la base de datos Postgres y las reglas de seguridad corren en Supabase.</p>
+          <p>Cartelera y compra de entradas con asientos; precio calculado en el servidor.</p>
           <div class="tec">React · Vite · Tailwind CSS · Supabase · PostgreSQL</div>
-          <div class="tec">github.com/Fabricio2106/sistema-cines · fabricio-orihuela.vercel.app/demos/cinerama</div>
         </div>
         <div class="item">
           <div class="titulo">Tienda de aire acondicionado</div>
-          <p>Tienda en línea con catálogo de productos, carrito de compras, pago y seguimiento de pedidos. Incluye registro e inicio de sesión de clientes, reseñas y un panel de administración.</p>
+          <p>Tienda en línea con carrito, pago, pedidos, reseñas y panel de administración.</p>
           <div class="tec">React · Vite · Supabase · Bootstrap · EmailJS</div>
-          <div class="tec">github.com/Fabricio2106/Seblaza · fabricio-orihuela.vercel.app/demos/seblaza</div>
+        </div>
+        <div class="item">
+          <div class="titulo">Pedidos para heladería</div>
+          <p>Pedidos por sede, potes y sabores con pago al recoger; correo confirmado.</p>
+          <div class="tec">React · Vite · TypeScript · Material UI · NestJS · PostgreSQL</div>
+        </div>
+        <div class="item">
+          <div class="titulo">Registro de invitados</div>
+          <p>Invitados a un cumpleaños con enlace y QR; panel con exportación CSV y PDF.</p>
+          <div class="tec">React · Vite · TypeScript · Tailwind CSS · Supabase</div>
+        </div>
+        <div class="item">
+          <div class="titulo">Sistema de inventario y ventas</div>
+          <p>ERP de repuestos: venta con boleta, inventario, reportes, auditoría y roles.</p>
+          <div class="tec">React · Vite · TypeScript · Tailwind CSS · Spring Boot · PostgreSQL</div>
         </div>
       </section>
 
