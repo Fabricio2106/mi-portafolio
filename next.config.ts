@@ -22,6 +22,17 @@ const nextConfig: NextConfig = {
           source: "/webs/:path*/",
           destination: "/webs/:path*/index.html",
         },
+        // Las demos son aplicaciones de una sola página con su propio enrutador (public/demo-apps/).
+        // Un archivo que existe (scripts, imágenes) se sirve tal cual; cualquier otra ruta, como
+        // /demo-apps/cinerama/admin, devuelve su index.html para que la aplicación la resuelva.
+        {
+          source: "/demo-apps/cinerama/:path*",
+          destination: "/demo-apps/cinerama/index.html",
+        },
+        {
+          source: "/demo-apps/seblaza/:path*",
+          destination: "/demo-apps/seblaza/index.html",
+        },
       ],
     };
   },

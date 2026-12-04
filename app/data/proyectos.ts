@@ -1,6 +1,14 @@
 // Fuente única de los proyectos: la usan la lista, las páginas de detalle y la versión clásica.
 // Para agregar un proyecto, se agrega una entrada aquí y su captura en public/proyectos/.
 
+/** Cuenta de prueba: el visor ofrece un botón «Entrar como…» que inicia sesión sin escribir datos. */
+export type CuentaDemo = {
+  rol: string;
+  correo: string;
+  /** Dónde queda la persona tras entrar, relativo a la demo (vacío = inicio). */
+  ruta: string;
+};
+
 export type Proyecto = {
   /** Va en la dirección: /proyectos/<slug> */
   slug: string;
@@ -15,9 +23,10 @@ export type Proyecto = {
   incluye: string[];
   tecnologias: string[];
   repo: string;
+  /** Ruta de la demo, dentro de este mismo sitio: public/demo-apps/<slug>/. Usa datos ficticios. */
   demo?: string;
-  /** Qué debe saber quien prueba la demo en el visor (por ejemplo, que los datos se guardan de verdad). */
-  avisoDemo?: string;
+  /** Cuentas de prueba de la demo, con las que el visor ofrece entrar con un clic. */
+  cuentasDemo?: CuentaDemo[];
   imagen: { src: string; alt: string };
 };
 
@@ -42,9 +51,12 @@ export const proyectos: Proyecto[] = [
     ],
     tecnologias: ["React", "Vite", "Tailwind CSS", "Supabase", "PostgreSQL"],
     repo: "https://github.com/Fabricio2106/sistema-cines",
-    demo: "https://cinerama-pacifico.vercel.app",
-    avisoDemo:
-      "Estás viendo el sistema real, conectado a su base de datos. Si creas una cuenta o compras entradas, esos datos se guardan de verdad: usa datos de prueba.",
+    demo: "/demo-apps/cinerama/",
+    cuentasDemo: [
+      { rol: "Cliente", correo: "cliente@demo.test", ruta: "" },
+      { rol: "Administración", correo: "admin@demo.test", ruta: "admin" },
+      { rol: "Boletería", correo: "boleteria@demo.test", ruta: "admin" },
+    ],
     imagen: {
       src: "/proyectos/cinerama.png",
       alt: "Captura de pantalla de la página de inicio de Cinerama, con la cartelera en un carrusel de estrenos",
@@ -70,9 +82,11 @@ export const proyectos: Proyecto[] = [
     ],
     tecnologias: ["React", "Vite", "Supabase", "Bootstrap", "EmailJS"],
     repo: "https://github.com/Fabricio2106/Seblaza",
-    demo: "https://seblaza.vercel.app",
-    avisoDemo:
-      "Estás viendo el sistema real, conectado a su base de datos. Si creas una cuenta o haces un pedido, esos datos se guardan de verdad: usa datos de prueba.",
+    demo: "/demo-apps/seblaza/",
+    cuentasDemo: [
+      { rol: "Cliente", correo: "cliente@demo.test", ruta: "" },
+      { rol: "Administración", correo: "admin@demo.test", ruta: "admin" },
+    ],
     imagen: {
       src: "/proyectos/seblaza.png",
       alt: "Captura de pantalla de la página de inicio de la tienda Seblaza, con el catálogo de productos",
