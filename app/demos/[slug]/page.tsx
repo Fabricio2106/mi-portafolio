@@ -32,7 +32,7 @@ export default async function PaginaDemo({ params }: Props) {
       slug={proyecto.slug}
       titulo={proyecto.titulo}
       demo={proyecto.demo}
-      aviso={proyecto.avisoDemo}
+      cuentas={proyecto.cuentasDemo ?? []}
     />
   );
 }

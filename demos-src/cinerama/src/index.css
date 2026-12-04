@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    font-family: "Poppins", sans-serif;
+    background-color:rgb(26 0 0);
+}
+
+
+
+
+
+/* Hero: flechas y puntos de Swiper con el color de acento */
+.hero-swiper {
+    --swiper-theme-color: #facc15;
+    --swiper-navigation-size: 28px;
+}
+.hero-swiper .swiper-pagination-bullet {
+    background: #fff;
+    opacity: 0.6;
+}
+.hero-swiper .swiper-pagination-bullet-active {
+    background: #facc15;
+    opacity: 1;
+}
+@media (max-width: 639px) {
+    .hero-swiper .swiper-button-prev,
+    .hero-swiper .swiper-button-next {
+        display: none;
+    }
+}
+
+
+/* Calendario de funciones (react-day-picker) con la paleta del sitio */
+.calendario-cine.rdp-root {
+    --rdp-accent-color: #facc15;
+    --rdp-accent-background-color: rgba(250, 204, 21, 0.15);
+    /* En celular las 7 columnas se reparten el ancho de la tarjeta (página 24px + tarjeta 16px + borde por lado);
+       en pantallas anchas llegan a 44px */
+    --rdp-day-width: min(44px, calc((100vw - 82px) / 7));
+    --rdp-day-height: var(--rdp-day-width);
+    --rdp-day_button-width: calc(var(--rdp-day-width) - 2px);
+    --rdp-day_button-height: calc(var(--rdp-day-width) - 2px);
+    color: #fff;
+}
+/* Versión chica, para el calendario dentro de un menú flotante */
+.calendario-cine.calendario-compacto.rdp-root {
+    --rdp-day-width: 38px;
+    --rdp-day-height: 38px;
+    --rdp-day_button-width: 36px;
+    --rdp-day_button-height: 36px;
+    font-size: 0.9rem;
+}
+.calendario-cine .rdp-chevron {
+    fill: #facc15;
+}
+.calendario-cine .rdp-selected .rdp-day_button {
+    background: #facc15;
+    border-color: #facc15;
+    color: #000;
+    font-weight: 700;
+}
+.calendario-cine .rdp-today:not(.rdp-selected) .rdp-day_button {
+    border-color: rgba(250, 204, 21, 0.6);
+    color: #facc15;
+}
+.calendario-cine .rdp-disabled {
+    opacity: 0.3;
+}
+.calendario-cine .rdp-weekday {
+    color: rgba(254, 226, 226, 0.6);
+    text-transform: capitalize;
+}
+.calendario-cine .rdp-month_caption {
+    text-transform: capitalize;
+}
+
+/* Barra de desplazamiento del panel: delgada, sin flechas y con los colores del sitio.
+   Se aplica con la clase "scroll-cine" a cualquier zona que se desplace.
+   Chrome, Edge y Safari usan los ::-webkit-scrollbar (sin flechas); Firefox usa las propiedades estándar.
+   No se mezclan: en Chrome, scrollbar-color anularía a los ::-webkit-scrollbar y volverían las flechas. */
+.scroll-cine::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+.scroll-cine::-webkit-scrollbar-button {
+    display: none;
+}
+.scroll-cine::-webkit-scrollbar-track,
+.scroll-cine::-webkit-scrollbar-corner {
+    background: transparent;
+}
+.scroll-cine::-webkit-scrollbar-thumb {
+    background: rgba(250, 204, 21, 0.35);
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background-clip: padding-box;
+}
+.scroll-cine::-webkit-scrollbar-thumb:hover {
+    background: rgba(250, 204, 21, 0.7);
+    border: 3px solid transparent;
+    background-clip: padding-box;
+}
+@supports (-moz-appearance: none) {
+    .scroll-cine {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(250, 204, 21, 0.4) transparent;
+    }
+}

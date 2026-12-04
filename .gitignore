@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# demos (código fuente en demos-src/; lo publicado va en public/demo-apps/)
+demos-src/*/node_modules
+demos-src/*/dist

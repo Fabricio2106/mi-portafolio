@@ -1,14 +1,15 @@
 "use client";
 
-import { ArrowLeft, ExternalLink, Info, Monitor, Smartphone, X } from "lucide-react";
+import { ArrowLeft, ExternalLink, Info, Monitor, RotateCcw, Smartphone, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { CuentaDemo } from "../../data/proyectos";
 
 type Props = {
   slug: string;
   titulo: string;
   demo: string;
-  aviso?: string;
+  cuentas: CuentaDemo[];
 };
 
 type Dispositivo = "escritorio" | "celular";
@@ -18,11 +19,45 @@ const BOTONES: { id: Dispositivo; etiqueta: string; Icono: typeof Monitor }[] = 
   { id: "celular", etiqueta: "Celular", Icono: Smartphone },
 ];
 
-export default function VisorDemo({ slug, titulo, demo, aviso }: Props) {
+export default function VisorDemo({ slug, titulo, demo, cuentas }: Props) {
   const [dispositivo, setDispositivo] = useState<Dispositivo>("escritorio");
   const [cargado, setCargado] = useState(false);
   const [tardando, setTardando] = useState(false);
   const [avisoVisible, setAvisoVisible] = useState(true);
+  const [reiniciada, setReiniciada] = useState(false);
+  const [entroComo, setEntroComo] = useState<string | null>(null);
+  const marco = useRef<HTMLIFrameElement>(null);
+
+  // Inicia sesión con una cuenta de prueba dentro de la demo (vive en este mismo sitio, así que se
+  // puede hablar con ella) y la lleva a su pantalla sin recargarla, para no perder la sesión.
+  const entrarComo = (cuenta: CuentaDemo) => {
+    const ventana = marco.current?.contentWindow as
+      | (Window & { __demo?: { entrar: (correo: string) => boolean } })
+      | null
+      | undefined;
+    if (!ventana?.__demo?.entrar(cuenta.correo)) return;
+    ventana.history.pushState({}, "", new URL(demo + cuenta.ruta, location.origin).pathname);
+    ventana.dispatchEvent(new PopStateEvent("popstate"));
+    setEntroComo(cuenta.rol);
+  };
+
+  // La demo no guarda nada: recargarla la deja como al principio.
+  const reiniciar = () => {
+    marco.current?.contentWindow?.location.reload();
+    setEntroComo(null);
+    setReiniciada(true);
+    setTimeout(() => setReiniciada(false), 2500);
+  };
+
+  // La demo es local y carga muy rápido: puede terminar antes de que React hidrate la página y
+  // entonces el evento onLoad ya pasó. Al montar se revisa si el marco ya cargó.
+  useEffect(() => {
+    const marcoActual = marco.current;
+    const yaCargado =
+      marcoActual?.contentDocument?.readyState === "complete" &&
+      marcoActual.contentWindow?.location.href !== "about:blank";
+    if (yaCargado) setCargado(true);
+  }, []);
 
   // Si la demo tarda en responder, se ofrece abrirla en otra pestaña.
   useEffect(() => {
@@ -81,6 +116,19 @@ export default function VisorDemo({ slug, titulo, demo, aviso }: Props) {
               ))}
             </div>
 
+            <button
+              type="button"
+              onClick={reiniciar}
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-sm transition-colors hover:border-acento hover:text-acento"
+            >
+              <RotateCcw className="size-4" aria-hidden="true" />
+              <span className="hidden sm:inline">Reiniciar demo</span>
+              <span className="sm:hidden">Reiniciar</span>
+            </button>
+            <span role="status" className="sr-only">
+              {reiniciada ? "Demo reiniciada" : ""}
+            </span>
+
             <a
               href={demo}
               target="_blank"
@@ -94,13 +142,46 @@ export default function VisorDemo({ slug, titulo, demo, aviso }: Props) {
           </div>
         </nav>
 
-        {aviso && avisoVisible && (
+        {avisoVisible && (
           <div
             role="note"
             className="flex items-start gap-3 border-t border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm text-white/80"
           >
             <Info className="mt-0.5 size-4 shrink-0 text-acento" aria-hidden="true" />
-            <p className="flex-1">{aviso}</p>
+            <div className="flex-1">
+              <p>
+                Es una demostración con datos ficticios: no se conecta a ningún servidor y no
+                guarda nada. Puedes registrarte, comprar y probar todo; al recargar la página vuelve
+                a empezar.
+                {reiniciada && (
+                  <span className="ml-2 font-medium text-acento">Demo reiniciada.</span>
+                )}
+              </p>
+              {cuentas.length > 0 && (
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <span className="text-white/70">Entrar con una cuenta de prueba:</span>
+                  {cuentas.map((c) => (
+                    <button
+                      key={c.correo}
+                      type="button"
+                      disabled={!cargado}
+                      aria-pressed={entroComo === c.rol}
+                      onClick={() => entrarComo(c)}
+                      className={`rounded-full border px-3 py-1 text-sm transition-colors disabled:opacity-40 ${
+                        entroComo === c.rol
+                          ? "border-acento bg-acento text-[#0b0b0a]"
+                          : "border-white/20 hover:border-acento hover:text-acento"
+                      }`}
+                    >
+                      Entrar como {c.rol.toLowerCase()}
+                    </button>
+                  ))}
+                  <span role="status" className="sr-only">
+                    {entroComo ? `Sesión iniciada como ${entroComo.toLowerCase()}` : ""}
+                  </span>
+                </div>
+              )}
+            </div>
             <button
               type="button"
               onClick={() => setAvisoVisible(false)}
@@ -151,6 +232,7 @@ export default function VisorDemo({ slug, titulo, demo, aviso }: Props) {
             </div>
           )}
           <iframe
+            ref={marco}
             src={demo}
             title={`Demo de ${titulo}`}
             onLoad={() => setCargado(true)}

@@ -1,0 +1,57 @@
+# Demos del portafolio
+
+Cada proyecto con demo vive aquí como una copia de su front-end, adaptada para funcionar **sin servidor
+y con datos ficticios**. Se compilan con Vite y el resultado se publica en `public/demo-apps/<demo>/`,
+dentro del propio portafolio.
+
+Se hace así porque los sistemas desplegados (en Vercel) leen y escriben datos reales en Supabase, y no
+es conveniente que cualquier visitante vea o modifique eso.
+
+## Cómo funciona
+
+- **`compartido/supabase-simulado.js`** imita la parte de `@supabase/supabase-js` que usan los proyectos:
+  consultas con filtros y relaciones, funciones del servidor (RPC), sesión, almacenamiento y canales.
+  Trabaja solo en memoria y **no guarda nada**: cada visitante parte de los mismos datos ficticios, puede
+  registrarse, comprar o editar, y al recargar la página todo vuelve al inicio (botón «Reiniciar demo»
+  del visor). Con la opción `persistir: true` guardaría el estado en `localStorage`.
+- **`compartido/imagenes.js`** genera carteles, banners y fotos de producto como SVG, para no usar
+  imágenes de terceros ni de la empresa real.
+- Cada demo tiene su `src/demo/` con las **tablas, los datos de partida y las funciones del servidor**
+  reescritas en JavaScript a partir del SQL del sistema real. En `vite.config.js`, un alias cambia
+  `@supabase/supabase-js` por el cliente simulado, así que el código de la aplicación casi no cambia.
+- **`adaptar.mjs`** (en cada demo) documenta los cambios hechos sobre el código original: ruta base del
+  enrutador, datos de la empresa de ejemplo, rutas absolutas a archivos, etc. Se ejecutó una sola vez
+  sobre una copia limpia; no es re-ejecutable.
+
+## Cuentas de prueba
+
+| Demo | Rol | Correo | Contraseña |
+| --- | --- | --- | --- |
+| Cinerama | Cliente | `cliente@demo.test` | `demo1234` |
+| Cinerama | Administración | `admin@demo.test` | `demo1234` |
+| Cinerama | Boletería | `boleteria@demo.test` | `demo1234` |
+| Seblaza | Cliente | `cliente@demo.test` | `demo1234` |
+| Seblaza | Administración | `admin@demo.test` | `demo1234` |
+
+## Comandos
+
+```bash
+npm run demos              # compila todas y copia el resultado a public/demo-apps/
+npm run demos -- cinerama  # solo una
+node --test demos-src/compartido/supabase-simulado.test.mjs   # pruebas del cliente simulado
+```
+
+Vercel no compila las demos: lo que está en `public/demo-apps/` se guarda en git. Después de cambiar
+algo en `demos-src/`, hay que correr `npm run demos` y subir también el resultado.
+
+## Agregar una demo
+
+1. Copiar el front-end del proyecto a `demos-src/<demo>/` (sin `.env`, sin SQL ni datos reales).
+2. En su `vite.config.js`: `base: "/demo-apps/<demo>/"` y el alias de `@supabase/supabase-js`
+   hacia `src/demo/supabase-js.js`.
+3. Pasarle a `<BrowserRouter>` / `createBrowserRouter` el `basename` desde `import.meta.env.BASE_URL`,
+   y prefijar con `import.meta.env.BASE_URL` los archivos de `public/` que se llamen con ruta absoluta.
+4. Escribir `src/demo/configuracion.js` (datos de partida, relaciones, funciones del servidor).
+5. Reemplazar cualquier dato real (nombres, teléfonos, correos, fotos de personas).
+6. Agregar la regla de `rewrites` en `next.config.ts` y la entrada (`demo`, `cuentasDemo`, `almacenDemo`)
+   en `app/data/proyectos.ts`.

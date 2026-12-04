@@ -14,6 +14,9 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Sitio estático de Vuesax (plantilla Constant), ya compilado: no es código propio.
     "public/webs/**",
+    // Demos: el código fuente se mantiene aparte (demos-src/) y lo publicado ya está compilado.
+    "demos-src/**",
+    "public/demo-apps/**",
   ]),
 ]);
 
