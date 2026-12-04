@@ -13,7 +13,7 @@ export type Proyecto = {
   /** Va en la dirección: /proyectos/<slug> */
   slug: string;
   titulo: string;
-  /** Una línea que dice qué es. */
+  /** Nombre del negocio al que pertenece, debajo del título (el título dice qué es el sistema). */
   tipo: string;
   /** Resumen corto, para las tarjetas. */
   descripcion: string;
@@ -33,8 +33,8 @@ export type Proyecto = {
 export const proyectos: Proyecto[] = [
   {
     slug: "cinerama",
-    titulo: "Sistema de Cinerama",
-    tipo: "Cartelera y venta de entradas de cine",
+    titulo: "Venta de entradas de cine",
+    tipo: "Cinerama Pacífico",
     descripcion:
       "Sitio web de cartelera y venta de entradas de cine. Cada compra se registra con sus asientos y el precio lo calcula el servidor. La autenticación, la base de datos Postgres y las reglas de seguridad corren en Supabase.",
     introduccion:
@@ -64,8 +64,8 @@ export const proyectos: Proyecto[] = [
   },
   {
     slug: "seblaza",
-    titulo: "Tienda en línea Seblaza",
-    tipo: "Tienda en línea",
+    titulo: "Tienda de aire acondicionado",
+    tipo: "Seblaza",
     descripcion:
       "Tienda en línea con catálogo de productos, carrito de compras, pago y seguimiento de pedidos. Incluye registro e inicio de sesión de clientes, reseñas y un panel de administración.",
     introduccion:
