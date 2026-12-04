@@ -16,6 +16,8 @@ export type Proyecto = {
   tecnologias: string[];
   repo: string;
   demo?: string;
+  /** Qué debe saber quien prueba la demo en el visor (por ejemplo, que los datos se guardan de verdad). */
+  avisoDemo?: string;
   imagen: { src: string; alt: string };
 };
 
@@ -41,6 +43,8 @@ export const proyectos: Proyecto[] = [
     tecnologias: ["React", "Vite", "Tailwind CSS", "Supabase", "PostgreSQL"],
     repo: "https://github.com/Fabricio2106/sistema-cines",
     demo: "https://cinerama-pacifico.vercel.app",
+    avisoDemo:
+      "Estás viendo el sistema real, conectado a su base de datos. Si creas una cuenta o compras entradas, esos datos se guardan de verdad: usa datos de prueba.",
     imagen: {
       src: "/proyectos/cinerama.png",
       alt: "Captura de pantalla de la página de inicio de Cinerama, con la cartelera en un carrusel de estrenos",
@@ -67,6 +71,8 @@ export const proyectos: Proyecto[] = [
     tecnologias: ["React", "Vite", "Supabase", "Bootstrap", "EmailJS"],
     repo: "https://github.com/Fabricio2106/Seblaza",
     demo: "https://seblaza.vercel.app",
+    avisoDemo:
+      "Estás viendo el sistema real, conectado a su base de datos. Si creas una cuenta o haces un pedido, esos datos se guardan de verdad: usa datos de prueba.",
     imagen: {
       src: "/proyectos/seblaza.png",
       alt: "Captura de pantalla de la página de inicio de la tienda Seblaza, con el catálogo de productos",
