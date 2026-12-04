@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -62,15 +62,24 @@ export default async function DetalleProyecto({ params }: Props) {
 
       <div className="mt-8 flex flex-wrap gap-4">
         {proyecto.demo && (
-          <a
-            href={proyecto.demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-acento px-6 py-3 font-medium text-[#0b0b0a] transition-opacity hover:opacity-90"
-          >
-            Ver demo
-            <ArrowUpRight className="size-4" />
-          </a>
+          <>
+            <Link
+              href={`/demos/${proyecto.slug}`}
+              className="inline-flex items-center gap-2 rounded-full bg-acento px-6 py-3 font-medium text-[#0b0b0a] transition-opacity hover:opacity-90"
+            >
+              Probar la demo
+              <ArrowUpRight className="size-4" />
+            </Link>
+            <a
+              href={proyecto.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 font-medium transition-colors hover:border-acento hover:text-acento"
+            >
+              Abrir en pestaña nueva
+              <ExternalLink className="size-4" />
+            </a>
+          </>
         )}
         <a
           href={proyecto.repo}
