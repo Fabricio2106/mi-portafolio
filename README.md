@@ -16,6 +16,7 @@ Soy un desarrollador web Full Stack de 22 años y actualmente trabajo en Hannah 
 ## Cómo está armado el sitio
 
 - **Página principal (`/`):** una adaptación de la plantilla *Constant* de [Vuesax](https://vuesax.com), con mis datos. Es un sitio estático que vive en `public/webs/constant/` y se muestra en la raíz gracias a una regla de `next.config.ts`. Carga sus componentes visuales desde `vuesax.com` y sus fuentes desde Fontshare, así que necesita conexión a internet.
+- **Proyectos (`/proyectos` y `/proyectos/<nombre>`):** una página de detalle por proyecto, con lo que incluye, su stack, su demo y su código. Los datos salen de un solo archivo, `app/data/proyectos.ts`: para agregar un proyecto basta una entrada nueva y su captura en `public/proyectos/`.
 - **Versión clásica (`/clasico`):** el portafolio anterior, hecho con componentes de React y Tailwind. Se mantiene accesible, pero sin indexar en buscadores.
 
 ## Tecnologías
@@ -51,7 +52,8 @@ Luego abre [http://localhost:3000](http://localhost:3000) en el navegador.
 ```
 app/
   components/   Secciones de la versión clásica (Navbar, Hero, About, Projects, Skills, Contact, Footer)
-  data/         Datos de contacto
+  data/         Datos de contacto y de los proyectos (proyectos.ts)
+  proyectos/    Lista y páginas de detalle de cada proyecto
   globals.css   Colores, fuentes y animaciones
   clasico/      Versión clásica del portafolio (ruta /clasico)
   layout.tsx    Metadatos y estructura base

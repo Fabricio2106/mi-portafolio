@@ -1,43 +1,8 @@
 import { ExternalLink, Globe } from "lucide-react";
 import Image from "next/image";
 import { GithubIcon } from "./Iconos";
+import { proyectos } from "../data/proyectos";
 import Titulo from "./Titulo";
-
-type Proyecto = {
-  titulo: string;
-  descripcion: string;
-  tecnologias: string[];
-  repo: string;
-  demo?: string;
-  imagen?: { src: string; alt: string };
-};
-
-const proyectos: Proyecto[] = [
-  {
-    titulo: "Sistema de Cinerama",
-    descripcion:
-      "Sitio web de cartelera y venta de entradas de cine. Cada compra se registra con sus asientos y el precio lo calcula el servidor. La autenticación, la base de datos Postgres y las reglas de seguridad corren en Supabase.",
-    tecnologias: ["React", "Vite", "Tailwind CSS", "Supabase", "PostgreSQL"],
-    repo: "https://github.com/Fabricio2106/sistema-cines",
-    demo: "https://cinerama-pacifico.vercel.app",
-    imagen: {
-      src: "/proyectos/cinerama.png",
-      alt: "Captura de pantalla de la página de inicio de Cinerama, con la cartelera en un carrusel de estrenos",
-    },
-  },
-  {
-    titulo: "Tienda en línea Seblaza",
-    descripcion:
-      "Tienda en línea con catálogo de productos, carrito de compras, pago y seguimiento de pedidos. Incluye registro e inicio de sesión de clientes, reseñas y un panel de administración.",
-    tecnologias: ["React", "Vite", "Supabase", "Bootstrap", "EmailJS"],
-    repo: "https://github.com/Fabricio2106/ESFRT2-Seblaza",
-    demo: "https://seblaza.vercel.app",
-    imagen: {
-      src: "/proyectos/seblaza.png",
-      alt: "Captura de pantalla de la página de inicio de la tienda Seblaza, con el catálogo de productos",
-    },
-  },
-];
 
 export default function Projects() {
   return (
