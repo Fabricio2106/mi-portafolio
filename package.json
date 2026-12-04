@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "demos": "node scripts/construir-demos.mjs"
+    "demos": "node scripts/construir-demos.mjs",
+    "capturas": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/capturas.mjs"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.3",
@@ -25,6 +26,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "puppeteer-core": "^26.0.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^5"
   }
