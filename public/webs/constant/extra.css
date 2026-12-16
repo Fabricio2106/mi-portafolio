@@ -877,3 +877,86 @@ body.constant[data-tone="paper"] {
     font-size: 14px;
   }
 }
+
+/* Certificaciones: luz que sigue al cursor, barra de acento lateral, botones con relleno y fecha que se ilumina. */
+.tray__cert {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.tray__cert > * {
+  position: relative;
+}
+.tray__cert::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(380px circle at var(--mx) var(--my), color-mix(in srgb, var(--acc) 22%, transparent), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.tray__cert::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--acc);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.55s var(--e-out);
+}
+.tray__cert:hover::before {
+  opacity: 1;
+}
+.tray__cert:hover::after {
+  transform: scaleY(1);
+}
+.tray__certtop b {
+  transition: transform 0.6s var(--e-out), color 0.3s;
+}
+.tray__cert:hover .tray__certtop b {
+  transform: translateX(6px);
+}
+.tray__certtop .k__mono {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.tray__cert:hover .tray__certtop .k__mono {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #fff;
+}
+.tray__pill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent;
+  transition: color 0.3s, border-color 0.3s, transform 0.4s var(--e-out);
+}
+.tray__pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fg);
+  transform: translateY(101%);
+  transition: transform 0.5s var(--e-out);
+}
+.tray__pill:hover {
+  background: transparent;
+  color: var(--bg);
+  border-color: var(--fg);
+  transform: translateY(-3px);
+}
+.tray__pill:hover::before {
+  transform: none;
+}
