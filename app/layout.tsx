@@ -14,13 +14,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://fabricio-orihuela.vercel.app"),
-  title: "Fabricio Orihuela | Desarrollador Full Stack",
+  title: "Fabricio Orihuela | Programador Full Stack",
   description:
-    "Portafolio de Fabricio Orihuela Figueroa, desarrollador full stack. Proyectos con React, Node.js, Java y Spring Boot.",
+    "Portafolio de Fabricio Orihuela Figueroa, programador full stack. Proyectos con React, Node.js, Java y Spring Boot.",
   openGraph: {
-    title: "Fabricio Orihuela | Desarrollador Full Stack",
+    title: "Fabricio Orihuela | Programador Full Stack",
     description:
-      "Portafolio de Fabricio Orihuela Figueroa, desarrollador full stack. Proyectos con React, Node.js, Java y Spring Boot.",
+      "Portafolio de Fabricio Orihuela Figueroa, programador full stack. Proyectos con React, Node.js, Java y Spring Boot.",
     locale: "es_PE",
     type: "website",
   },

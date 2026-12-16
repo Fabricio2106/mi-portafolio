@@ -10,14 +10,14 @@ export default function Hero() {
       <div className="relative mx-auto flex max-w-5xl flex-col-reverse items-start gap-10 px-6 py-20 sm:py-28 md:flex-row md:items-center md:justify-between md:gap-12">
         <div className="md:max-w-xl">
           <p className="text-sm uppercase tracking-widest text-acento">
-            Desarrollador full stack
+            Programador full stack
           </p>
           <h1 className="mt-4 text-5xl font-bold leading-tight sm:text-6xl">
             Fabricio Orihuela Figueroa
           </h1>
           <p className="mt-6 text-lg leading-8 text-white/90">
             Soy Fabricio Orihuela Figueroa, tengo 22 años y estudio en IDAT.
-            Soy desarrollador full stack y trabajo en Hannah Lab, donde
+            Soy programador full stack y trabajo en Hannah Lab, donde
             construyo soluciones de software para clientes reales. Me gusta
             aprender construyendo, y este portafolio reúne los proyectos en los
             que he trabajado.

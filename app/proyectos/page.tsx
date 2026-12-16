@@ -6,7 +6,7 @@ import { proyectos } from "../data/proyectos";
 export const metadata: Metadata = {
   title: "Proyectos | Fabricio Orihuela",
   description:
-    "Proyectos de Fabricio Orihuela Figueroa, desarrollador full stack: sistemas web con React, Supabase y PostgreSQL, con su demo y su código.",
+    "Proyectos de Fabricio Orihuela Figueroa, programador full stack: sistemas web con React, Supabase y PostgreSQL, con su demo y su código.",
   alternates: { canonical: "/proyectos" },
 };
 

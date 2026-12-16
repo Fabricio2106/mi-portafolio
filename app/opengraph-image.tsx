@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Fabricio Orihuela | Desarrollador Full Stack";
+export const alt = "Fabricio Orihuela | Programador Full Stack";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -27,7 +27,7 @@ export default function Image() {
             color: "#ef4444",
           }}
         >
-          Desarrollador full stack
+          Programador full stack
         </div>
         <div style={{ fontSize: 88, fontWeight: 700, marginTop: 24 }}>
           Fabricio Orihuela Figueroa

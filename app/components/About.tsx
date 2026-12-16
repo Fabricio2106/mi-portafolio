@@ -5,7 +5,7 @@ const bloques = [
   {
     titulo: "Experiencia",
     Icono: Briefcase,
-    cargo: "Desarrollador Full Stack",
+    cargo: "Programador Full Stack",
     lugar: "Hannah Lab",
     detalle: "Trabajo actual",
   },

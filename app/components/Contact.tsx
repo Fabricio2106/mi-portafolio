@@ -1,6 +1,6 @@
 import { Mail } from "lucide-react";
 import { WHATSAPP_URL } from "../data/contacto";
-import { GithubIcon, LinkedinIcon, WhatsappIcon } from "./Iconos";
+import { GithubIcon, LinkedinIcon, WhatsappIcon, XIcon } from "./Iconos";
 import Titulo from "./Titulo";
 
 const contactos = [
@@ -10,10 +10,9 @@ const contactos = [
     Icono: WhatsappIcon,
   },
   {
-    texto: "fabricio.orihuela@hannahlab.com",
-    href: "mailto:fabricio.orihuela@hannahlab.com",
+    texto: "fabricioorihuelafigueroa21@gmail.com",
+    href: "mailto:fabricioorihuelafigueroa21@gmail.com",
     Icono: Mail,
-    nota: "Correo de empresa",
   },
   {
     texto: "LinkedIn",
@@ -25,6 +24,11 @@ const contactos = [
     href: "https://github.com/Fabricio2106",
     Icono: GithubIcon,
   },
+  {
+    texto: "X",
+    href: "https://x.com/FabriX2106",
+    Icono: XIcon,
+  },
 ];
 
 export default function Contact() {
@@ -32,7 +36,7 @@ export default function Contact() {
     <section id="contacto" className="mx-auto max-w-5xl px-6 py-16">
       <Titulo>Contacto</Titulo>
       <ul className="aparecer mt-8 flex flex-col gap-3">
-        {contactos.map(({ texto, href, Icono, nota }) => (
+        {contactos.map(({ texto, href, Icono }) => (
           <li key={href} className="flex flex-wrap items-center gap-x-3">
             <a
               href={href}
@@ -43,7 +47,6 @@ export default function Contact() {
               <Icono className="size-5" />
               {texto}
             </a>
-            {nota && <span className="text-sm text-white/60">{nota}</span>}
           </li>
         ))}
       </ul>
