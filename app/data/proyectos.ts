@@ -189,3 +189,9 @@ export function proyectoSiguiente(slug: string): Proyecto {
   const i = proyectos.findIndex((p) => p.slug === slug);
   return proyectos[(i + 1) % proyectos.length];
 }
+
+/** El proyecto anterior al indicado; antes del primero vuelve al último. */
+export function proyectoAnterior(slug: string): Proyecto {
+  const i = proyectos.findIndex((p) => p.slug === slug);
+  return proyectos[(i - 1 + proyectos.length) % proyectos.length];
+}

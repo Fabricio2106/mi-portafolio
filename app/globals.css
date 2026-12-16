@@ -60,3 +60,386 @@ body {
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
   scroll-behavior: smooth;
 }
+
+/* ===== Detalle de un proyecto (/proyectos/<nombre>) ===== */
+@keyframes det-sube {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes det-flota-a {
+  50% {
+    transform: translate(-70px, 60px) scale(1.15);
+  }
+}
+@keyframes det-flota-b {
+  50% {
+    transform: translate(80px, -50px) scale(0.9);
+  }
+}
+@keyframes det-brillo {
+  to {
+    background-position: -260% 0;
+  }
+}
+@keyframes det-pulso {
+  0% {
+    box-shadow: 0 0 0 0 rgb(34 197 94 / 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 9px rgb(34 197 94 / 0);
+  }
+}
+
+.det-palabra {
+  display: inline-block;
+  opacity: 0;
+  animation: det-sube 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--i) * 80ms + 120ms);
+}
+.det-entra {
+  opacity: 0;
+  animation: det-sube 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--i) * 90ms + 100ms);
+}
+.det-brillo-texto {
+  background: linear-gradient(100deg, #ef4444 20%, #ff9a62 38%, #ff3d7f 52%, #ef4444 72%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation:
+    det-sube 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    det-brillo 7s linear infinite;
+  animation-delay: calc(var(--i) * 80ms + 120ms), 0s;
+}
+.det-vivo {
+  animation: det-pulso 1.8s ease-out infinite;
+}
+
+/* Fondo */
+.det-puntos {
+  background-image: radial-gradient(rgb(236 235 230 / 0.13) 1px, transparent 1.4px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 100% at 50% 0%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 100% at 50% 0%, #000 25%, transparent 75%);
+  pointer-events: none;
+}
+.det-fondo-mouse {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.det-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.45;
+}
+.det-blob-a {
+  top: 40px;
+  right: 6%;
+  width: 380px;
+  height: 380px;
+  background: rgb(239 68 68 / 0.32);
+  animation: det-flota-a 14s ease-in-out infinite;
+}
+.det-blob-b {
+  top: 420px;
+  left: 4%;
+  width: 300px;
+  height: 300px;
+  background: rgb(112 134 255 / 0.22);
+  animation: det-flota-b 17s ease-in-out infinite;
+}
+
+/* Botones */
+.det-boton {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.det-boton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+.det-boton:hover {
+  transform: translateY(-3px);
+}
+.det-boton:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.det-boton-borde {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 0.3s,
+    border-color 0.3s,
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.det-boton-borde::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #ecebe6;
+  transform: translateY(101%);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.det-boton-borde:hover {
+  color: #0b0b0a;
+  border-color: #ecebe6;
+  transform: translateY(-3px);
+}
+.det-boton-borde:hover::before {
+  transform: none;
+}
+
+/* Ventana con la captura */
+.det-halo {
+  position: absolute;
+  inset: 6% -4% -4%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(239 68 68 / 0.28), transparent);
+  filter: blur(40px);
+  pointer-events: none;
+}
+.det-ventana {
+  --rx: 0deg;
+  --ry: 0deg;
+  transform: perspective(1500px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+.det-glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(520px circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / 0.18), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.det-ventana:hover .det-glare {
+  opacity: 1;
+}
+
+/* Tarjetas con luz que sigue al cursor */
+.det-spot {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.3s,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.det-spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(380px circle at var(--mx) var(--my), rgb(239 68 68 / 0.2), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.det-spot:hover {
+  border-color: rgb(239 68 68 / 0.55);
+}
+.det-spot:hover::before {
+  opacity: 1;
+}
+li:hover > .det-spot {
+  transform: translateY(-4px);
+}
+.det-spot > * {
+  position: relative;
+}
+.det-check {
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.det-spot:hover .det-check {
+  background: #ef4444;
+  color: #fff;
+  transform: scale(1.1) rotate(-8deg);
+}
+
+/* Etiquetas de tecnología */
+.det-tec {
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s;
+}
+.det-tec::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--c) 22%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.det-tec:hover {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--c) 55%, transparent);
+}
+.det-tec:hover::before {
+  opacity: 1;
+}
+.det-tec-ico {
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent);
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s;
+}
+.det-tec:hover .det-tec-ico {
+  transform: scale(1.1) rotate(-6deg);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent),
+    0 0 28px color-mix(in srgb, var(--c) 45%, transparent);
+}
+
+@media (max-width: 700px) {
+  .det-blob {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .det-palabra,
+  .det-entra {
+    opacity: 1;
+    animation: none;
+  }
+  .det-brillo-texto,
+  .det-blob,
+  .det-vivo {
+    animation: none;
+  }
+  .det-ventana {
+    transform: none !important;
+  }
+}
+
+/* Tarjetas de "Qué incluye": borde que se ilumina con el cursor, número con contorno e ícono que reacciona. */
+.det-func {
+  background-color: #0e0e0d;
+}
+.det-func::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(320px circle at var(--mx) var(--my), #ef4444, #ff3d7f 40%, transparent 70%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.det-func:hover::after {
+  opacity: 1;
+}
+.det-func-num {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(239 68 68 / 0.45);
+  transition:
+    color 0.4s,
+    -webkit-text-stroke-color 0.4s,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.det-func:hover .det-func-num {
+  color: rgb(239 68 68 / 0.18);
+  -webkit-text-stroke-color: rgb(239 68 68 / 0.9);
+  transform: translateY(-4px) scale(1.06);
+}
+.det-func-ico {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.det-func:hover .det-func-ico {
+  transform: scale(1.12) rotate(-8deg);
+}
+.det-func p {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.det-func:hover p {
+  transform: translateX(6px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .det-func:hover p,
+  .det-func:hover .det-func-ico,
+  .det-func:hover .det-func-num {
+    transform: none;
+  }
+}
+
+/* Anterior / siguiente proyecto */
+.det-nav {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.det-nav:hover {
+  transform: translateY(-6px);
+}
+.det-nav-img {
+  opacity: 0.6;
+  transition:
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.5s;
+}
+.det-nav:hover .det-nav-img {
+  transform: scale(1.08);
+  opacity: 1;
+}
+.det-nav-titulo {
+  transition: color 0.3s;
+}
+.det-nav:hover .det-nav-titulo {
+  color: var(--color-acento);
+}
+.det-nav-flecha {
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s,
+    border-color 0.3s;
+}
+.det-nav:hover .det-nav-flecha {
+  transform: translateX(8px);
+  border-color: var(--color-acento);
+  background-color: var(--color-acento);
+}
+.det-nav-atras:hover .det-nav-flecha {
+  transform: translateX(-8px);
+}
+@media (max-width: 767px) {
+  .det-nav-caja > div {
+    flex-direction: column !important;
+  }
+  .det-nav-caja > div > div:first-child {
+    width: 100%;
+    height: 9rem;
+  }
+}
