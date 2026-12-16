@@ -1,6 +1,6 @@
 # mi-portafolio
 
-Soy un desarrollador web Full Stack de 22 años y actualmente trabajo en Hannah Lab. Mi principal fortaleza es el frontend, creando interfaces modernas y responsivas. Estoy fortaleciendo mis conocimientos en backend. En este repositorio presento mi portafolio personal, donde comparto mis proyectos, habilidades y crecimiento profesional.
+Soy un programador web Full Stack de 22 años y actualmente trabajo en Hannah Lab. Mi principal fortaleza es el frontend, creando interfaces modernas y responsivas. Estoy fortaleciendo mis conocimientos en backend. En este repositorio presento mi portafolio personal, donde comparto mis proyectos, habilidades y crecimiento profesional.
 
 **Sitio publicado:** [fabricio-orihuela.vercel.app](https://fabricio-orihuela.vercel.app)
 
@@ -70,6 +70,6 @@ public/         Archivos públicos: el CV en PDF, las capturas, las demos compil
 
 ## Contacto
 
-- Correo de empresa: [fabricio.orihuela@hannahlab.com](mailto:fabricio.orihuela@hannahlab.com)
+- Correo: [fabricioorihuelafigueroa21@gmail.com](mailto:fabricioorihuelafigueroa21@gmail.com)
 - LinkedIn: [fabricio-figueroa-184985397](https://www.linkedin.com/in/fabricio-figueroa-184985397)
 - GitHub: [Fabricio2106](https://github.com/Fabricio2106)
