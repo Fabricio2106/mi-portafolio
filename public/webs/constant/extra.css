@@ -173,3 +173,130 @@ body.constant[data-tone="paper"] {
     transform: scaleX(1);
   }
 }
+
+/* Trayectoria: línea de tiempo (experiencia y estudios) junto a las certificaciones. */
+.tray {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 6vw, 110px);
+  margin-top: 28px;
+}
+.tray__h {
+  margin: 0 0 28px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+.tray__line {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 28px;
+  border-left: 1px solid var(--line);
+}
+.tray__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 44px;
+}
+.tray__item:last-child {
+  padding-bottom: 0;
+}
+.tray__item::before {
+  content: "";
+  position: absolute;
+  left: -35px;
+  top: 6px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--acc);
+  transition: background-color 0.3s, transform 0.4s var(--e-out);
+}
+.tray__item:first-child::before {
+  background: var(--acc);
+}
+.tray__item:hover::before {
+  background: var(--acc);
+  transform: scale(1.25);
+}
+.tray__time {
+  color: var(--acc);
+}
+.tray__item b {
+  font-size: clamp(28px, 3vw, 44px);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.tray__item p {
+  margin: 6px 0 0;
+  max-width: 34ch;
+  color: var(--dim);
+  font-size: 15px;
+}
+.tray__certs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tray__cert {
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--r) + 4px);
+  background: var(--ghost);
+  transition: border-color 0.3s, transform 0.5s var(--e-out), background-color 0.3s;
+}
+.tray__cert:hover {
+  border-color: var(--acc);
+  transform: translateX(8px);
+  background: color-mix(in srgb, var(--acc) 8%, var(--ghost));
+}
+.tray__certtop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.tray__certtop b {
+  font-size: clamp(22px, 2.2vw, 32px);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.tray__certtop .k__mono {
+  flex: none;
+  color: var(--dim);
+}
+.tray__cert p {
+  margin: 8px 0 0;
+  color: var(--dim);
+  font-size: 15px;
+}
+.tray__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.tray__pill {
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+.tray__pill:hover {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+@media (max-width: 900px) {
+  .tray {
+    grid-template-columns: 1fr;
+  }
+}
