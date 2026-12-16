@@ -133,3 +133,43 @@ body.constant[data-tone="paper"] {
 .ft__cols .ft__top:hover {
   border-color: var(--fg);
 }
+
+/* Pie de página: enlaces más grandes, con efecto al pasar el cursor.
+   El enlace se desliza, se ilumina y gana una línea de acento; los demás de su columna se apagan. */
+.ft__cols nav {
+  gap: 4px;
+}
+.ft__cols nav a {
+  position: relative;
+  align-self: flex-start;
+  padding: 3px 0;
+  font-family: var(--f-disp);
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  transition: transform 0.5s var(--e-out), opacity 0.3s, color 0.3s;
+}
+.ft__cols nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--acc);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--e-out);
+}
+@media (hover: hover) {
+  .ft__cols nav:hover a:not(:hover) {
+    opacity: 0.3;
+  }
+  .ft__cols nav a:hover {
+    transform: translateX(10px);
+  }
+  .ft__cols nav a:hover::after {
+    transform: scaleX(1);
+  }
+}
