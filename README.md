@@ -61,7 +61,6 @@ app/
   globals.css   Colores, fuentes y animaciones
   clasico/      Versión clásica del portafolio (ruta /clasico)
   layout.tsx    Metadatos y estructura base
-cv/             Código fuente del CV (HTML) para generar el PDF
 demos-src/      Código de las demos con datos ficticios (ver demos-src/README.md)
 scripts/        construir-demos.mjs y capturas.mjs
 public/         Archivos públicos: las capturas, las demos compiladas y los certificados
