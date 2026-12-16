@@ -408,3 +408,80 @@ body.constant[data-tone="paper"] {
 .skill__chips li:hover .skill__ico {
   transform: scale(1.25) rotate(-8deg);
 }
+
+/* Sobre mí: palabras clave en color de acento y cifras en tarjetas con luz que sigue al cursor. */
+.about__big .about__hl {
+  color: var(--acc);
+}
+.about__stats li {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  overflow: hidden;
+  padding: 26px 24px;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--r) + 6px);
+  background: var(--ghost);
+  transition: border-color 0.3s, transform 0.5s var(--e-out);
+}
+.about__stats li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(320px circle at var(--mx) var(--my), color-mix(in srgb, var(--acc) 20%, transparent), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.about__stats li::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--acc);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--e-out);
+}
+.about__stats li > * {
+  position: relative;
+}
+.about__stats li:hover {
+  border-color: color-mix(in srgb, var(--acc) 55%, var(--line));
+  transform: translateY(-6px);
+}
+.about__stats li:hover::before {
+  opacity: 1;
+}
+.about__stats li:hover::after {
+  transform: scaleX(1);
+}
+.about__num {
+  transition: color 0.3s, transform 0.6s var(--e-out);
+  transform-origin: left bottom;
+}
+.about__stats li:hover .about__num {
+  color: var(--acc);
+  transform: scale(1.06);
+}
+
+/* Cifras de Sobre mí: tipografía más ligera y fina, con números de ancho uniforme. */
+.about__num {
+  font-size: clamp(52px, 6vw, 104px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.about__num sup {
+  margin-left: 0.06em;
+  font-size: 0.34em;
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: top;
+  position: relative;
+  top: 0.3em;
+}
