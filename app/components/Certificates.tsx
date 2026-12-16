@@ -7,6 +7,8 @@ type Certificado = {
   fecha: string;
   archivo: string;
   verificacion?: string;
+  /** Segundo documento del mismo curso (credencial verificada). */
+  credencial?: string;
 };
 
 const certificados: Certificado[] = [
@@ -23,6 +25,13 @@ const certificados: Certificado[] = [
     emisor: "Cisco Networking Academy",
     fecha: "Agosto de 2024",
     archivo: "/certificados/cisco-it-essentials.pdf",
+  },
+  {
+    titulo: "DevNet Associate",
+    emisor: "Cisco Networking Academy · ofrecido por IDAT",
+    fecha: "Diciembre de 2026",
+    archivo: "/certificados/cisco-devnet-associate.pdf",
+    credencial: "/certificados/cisco-devnet-credencial.pdf",
   },
 ];
 
@@ -52,6 +61,17 @@ export default function Certificates() {
                 Ver certificado
                 <ExternalLink className="size-3.5" />
               </a>
+              {certificado.credencial && (
+                <a
+                  href={certificado.credencial}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-acento underline-offset-4 hover:underline"
+                >
+                  Ver credencial
+                  <ExternalLink className="size-3.5" />
+                </a>
+              )}
               {certificado.verificacion && (
                 <a
                   href={certificado.verificacion}
