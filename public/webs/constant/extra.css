@@ -382,9 +382,8 @@ body.constant[data-tone="paper"] {
 .skill.is-in .skill__chips li:nth-child(6) { transition-delay: 0.45s, 0.45s, 0s, 0s, 0s; }
 .skill.is-in .skill__chips li:nth-child(n+7) { transition-delay: 0.5s, 0.5s, 0s, 0s, 0s; }
 .skill__chips li:hover {
-  background: var(--fg);
-  color: var(--bg);
-  border-color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 12%, transparent);
+  border-color: var(--c, var(--fg));
   transform: translateY(-3px);
   transition-delay: 0s;
 }
@@ -401,6 +400,7 @@ body.constant[data-tone="paper"] {
 }
 .skill__ico {
   flex: none;
+  color: var(--c, currentColor);
   width: 15px;
   height: 15px;
   transition: transform 0.5s var(--e-out);
