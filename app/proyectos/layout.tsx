@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import Pie from "./Pie";
 
 // Mismas fuentes que la página principal (Cabinet Grotesk y JetBrains Mono, de Fontshare).
 const FUENTES =
@@ -56,14 +57,7 @@ export default function ProyectosLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
 
-      <footer className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-8 text-sm text-white/55 sm:flex-row">
-          <span>© 2026 Fabricio Orihuela Figueroa</span>
-          <Link href="/" className="transition-colors hover:text-acento">
-            ← Volver al portafolio
-          </Link>
-        </div>
-      </footer>
+      <Pie />
     </div>
   );
 }
