@@ -20,13 +20,66 @@ body.constant[data-tone="paper"] {
   font-size: min(21vw, 340px);
 }
 
-/* Enlaces de contacto, dentro de la tarjeta que antes ocupaba el formulario. */
+/* Contacto: tarjetas en cuadrícula (antes una lista de enlaces subrayados). */
 .ct__links {
-  gap: 22px;
+  align-self: end;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
-.ct__links .k-link {
-  align-self: flex-start;
-  font-size: clamp(20px, 2vw, 28px);
+.ct__card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--r) + 4px);
+  background: var(--ghost);
+  transition: transform 0.5s var(--e-out), border-color 0.3s, background-color 0.3s;
+}
+.ct__card:hover {
+  transform: translateY(-4px);
+  border-color: var(--acc);
+  background: color-mix(in srgb, var(--acc) 10%, var(--ghost));
+}
+.ct__ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--fg);
+  color: var(--bg);
+  transition: background-color 0.3s, color 0.3s;
+}
+.ct__ico svg {
+  width: 24px;
+  height: 24px;
+}
+.ct__card:hover .ct__ico {
+  background: var(--acc);
+  color: #fff;
+}
+.ct__txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ct__txt b {
+  font-size: clamp(18px, 1.6vw, 24px);
+  letter-spacing: -0.02em;
+}
+.ct__txt .k__mono {
+  color: var(--dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 560px) {
+  .ct__links {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Enlaces "Ver demo" / "Ver código" y "Ver certificado". */
