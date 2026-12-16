@@ -7,9 +7,10 @@ Soy un programador web Full Stack de 22 años y actualmente trabajo en Hannah La
 ## Qué incluye
 
 - Presentación, experiencia y educación.
-- Proyectos con enlaces a su repositorio y a su demo.
+- Cinco proyectos, cada uno con su página de detalle, su repositorio y una demo en línea con datos ficticios: venta de entradas de cine (Cinerama), tienda de aire acondicionado (Seblaza), pedidos para heladería (BLU), registro de invitados y sistema de inventario y ventas (De los Reyes).
+- Certificados con su archivo para ver: Claude 101, IT Essentials y DevNet Associate (Cisco Networking Academy).
 - Habilidades agrupadas por categoría, con iconos.
-- Contacto por WhatsApp, correo, LinkedIn y GitHub.
+- Contacto por WhatsApp, correo, LinkedIn, X y GitHub.
 - CV descargable en PDF.
 - Diseño responsive, con navegación por teclado. La página principal saca 100 en accesibilidad, buenas prácticas y SEO en Lighthouse.
 
@@ -72,4 +73,5 @@ public/         Archivos públicos: el CV en PDF, las capturas, las demos compil
 
 - Correo: [fabricioorihuelafigueroa21@gmail.com](mailto:fabricioorihuelafigueroa21@gmail.com)
 - LinkedIn: [fabricio-figueroa-184985397](https://www.linkedin.com/in/fabricio-figueroa-184985397)
+- X: [@FabriX2106](https://x.com/FabriX2106)
 - GitHub: [Fabricio2106](https://github.com/Fabricio2106)
