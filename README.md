@@ -11,7 +11,6 @@ Soy un programador web Full Stack de 22 años y actualmente trabajo en Hannah La
 - Certificados con su archivo para ver: Claude 101, IT Essentials y DevNet Associate (Cisco Networking Academy).
 - Habilidades agrupadas por categoría, con iconos.
 - Contacto por WhatsApp, correo, LinkedIn, X y GitHub.
-- CV descargable en PDF.
 - Diseño responsive, con navegación por teclado. La página principal saca 100 en accesibilidad, buenas prácticas y SEO en Lighthouse.
 
 ## Cómo está armado el sitio
@@ -65,7 +64,7 @@ app/
 cv/             Código fuente del CV (HTML) para generar el PDF
 demos-src/      Código de las demos con datos ficticios (ver demos-src/README.md)
 scripts/        construir-demos.mjs y capturas.mjs
-public/         Archivos públicos: el CV en PDF, las capturas, las demos compiladas y los certificados
+public/         Archivos públicos: las capturas, las demos compiladas y los certificados
   webs/constant/  Página principal (plantilla Constant de Vuesax adaptada)
 ```
 
