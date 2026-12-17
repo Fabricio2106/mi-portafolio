@@ -1,6 +1,15 @@
 "use client";
 
-import { ArrowLeft, ExternalLink, Info, Monitor, RotateCcw, Smartphone, X } from "lucide-react";
+import {
+  ArrowLeft,
+  Briefcase,
+  Check,
+  Info,
+  ShieldCheck,
+  Ticket,
+  UserRound,
+  X,
+} from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { CuentaDemo } from "../../data/proyectos";
@@ -12,20 +21,19 @@ type Props = {
   cuentas: CuentaDemo[];
 };
 
-type Dispositivo = "escritorio" | "celular";
-
-const BOTONES: { id: Dispositivo; etiqueta: string; Icono: typeof Monitor }[] = [
-  { id: "escritorio", etiqueta: "Computadora", Icono: Monitor },
-  { id: "celular", etiqueta: "Celular", Icono: Smartphone },
-];
+const ICONOS_ROL: Record<string, typeof UserRound> = {
+  Cliente: UserRound,
+  Administración: ShieldCheck,
+  Boletería: Ticket,
+  Trabajador: Briefcase,
+};
 
 export default function VisorDemo({ slug, titulo, demo, cuentas }: Props) {
-  const [dispositivo, setDispositivo] = useState<Dispositivo>("escritorio");
   const [cargado, setCargado] = useState(false);
   const [tardando, setTardando] = useState(false);
-  const [avisoVisible, setAvisoVisible] = useState(true);
-  const [reiniciada, setReiniciada] = useState(false);
+  const [avisoVisible, setAvisoVisible] = useState(false);
   const [entroComo, setEntroComo] = useState<string | null>(null);
+  const [anuncio, setAnuncio] = useState(false);
   const marco = useRef<HTMLIFrameElement>(null);
 
   // Inicia sesión con una cuenta de prueba dentro de la demo (vive en este mismo sitio, así que se
@@ -39,15 +47,15 @@ export default function VisorDemo({ slug, titulo, demo, cuentas }: Props) {
     ventana.history.pushState({}, "", new URL(demo + cuenta.ruta, location.origin).pathname);
     ventana.dispatchEvent(new PopStateEvent("popstate"));
     setEntroComo(cuenta.rol);
+    setAnuncio(true);
   };
 
-  // La demo no guarda nada: recargarla la deja como al principio.
-  const reiniciar = () => {
-    marco.current?.contentWindow?.location.reload();
-    setEntroComo(null);
-    setReiniciada(true);
-    setTimeout(() => setReiniciada(false), 2500);
-  };
+  // El letrero de "Entraste como..." se retira solo.
+  useEffect(() => {
+    if (!anuncio) return;
+    const espera = setTimeout(() => setAnuncio(false), 3500);
+    return () => clearTimeout(espera);
+  }, [anuncio, entroComo]);
 
   // La demo es local y carga muy rápido: puede terminar antes de que React hidrate la página y
   // entonces el evento onLoad ya pasó. Al montar se revisa si el marco ya cargó.
@@ -66,14 +74,12 @@ export default function VisorDemo({ slug, titulo, demo, cuentas }: Props) {
     return () => clearTimeout(espera);
   }, [cargado]);
 
-  const celular = dispositivo === "celular";
-
   return (
     <>
-      <header className="border-b border-white/10">
+      <header className="relative z-20 border-b border-white/10">
         <nav
           aria-label="Visor de la demo"
-          className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+          className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5"
         >
           <div className="flex min-w-0 items-center gap-3">
             <Link
@@ -81,8 +87,8 @@ export default function VisorDemo({ slug, titulo, demo, cuentas }: Props) {
               className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-sm transition-colors hover:border-acento hover:text-acento"
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
-              <span className="hidden sm:inline">Volver al proyecto</span>
-              <span className="sm:hidden">Volver</span>
+              <span className="hidden xl:inline">Volver al proyecto</span>
+              <span className="xl:hidden">Volver</span>
             </Link>
             <p className="truncate text-sm font-semibold sm:text-base">
               <span className="hidden font-mono text-xs font-normal tracking-widest text-white/55 uppercase sm:inline">
@@ -92,96 +98,62 @@ export default function VisorDemo({ slug, titulo, demo, cuentas }: Props) {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          {cuentas.length > 0 && (
             <div
               role="group"
-              aria-label="Tamaño de pantalla"
-              className="hidden rounded-full border border-white/15 p-1 sm:flex"
+              aria-label="Entrar con una cuenta de prueba"
+              className="order-last flex w-full flex-wrap items-center justify-center gap-2 lg:order-none lg:w-auto"
             >
-              {BOTONES.map(({ id, etiqueta, Icono }) => (
-                <button
-                  key={id}
-                  type="button"
-                  aria-pressed={dispositivo === id}
-                  onClick={() => setDispositivo(id)}
-                  className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm transition-colors ${
-                    dispositivo === id
-                      ? "bg-[#ecebe6] text-[#0b0b0a]"
-                      : "text-white/70 hover:text-white"
-                  }`}
-                >
-                  <Icono className="size-4" aria-hidden="true" />
-                  {etiqueta}
-                </button>
-              ))}
+              <span className="mr-1 text-sm font-semibold">
+                {entroComo ? "Estás dentro como:" : "Elige con qué rol entrar:"}
+              </span>
+              {cuentas.map((c) => {
+                const activo = entroComo === c.rol;
+                const Icono = activo ? Check : (ICONOS_ROL[c.rol] ?? UserRound);
+                return (
+                  <button
+                    key={c.correo}
+                    type="button"
+                    disabled={!cargado}
+                    aria-pressed={activo}
+                    onClick={() => entrarComo(c)}
+                    className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-40 ${
+                      activo
+                        ? "border-acento bg-acento text-white shadow-[0_0_22px_rgb(239_68_68/0.55)]"
+                        : "border-acento/50 bg-acento/10 hover:border-acento hover:bg-acento/25"
+                    }`}
+                  >
+                    <Icono className="size-4" aria-hidden="true" />
+                    {c.rol}
+                  </button>
+                );
+              })}
             </div>
+          )}
 
-            <button
-              type="button"
-              onClick={reiniciar}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-sm transition-colors hover:border-acento hover:text-acento"
-            >
-              <RotateCcw className="size-4" aria-hidden="true" />
-              <span className="hidden sm:inline">Reiniciar demo</span>
-              <span className="sm:hidden">Reiniciar</span>
-            </button>
-            <span role="status" className="sr-only">
-              {reiniciada ? "Demo reiniciada" : ""}
-            </span>
-
-            <a
-              href={demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-acento px-4 py-1.5 text-sm font-medium text-[#0b0b0a] transition-opacity hover:opacity-90"
-            >
-              <span className="hidden sm:inline">Abrir en pestaña nueva</span>
-              <span className="sm:hidden">Abrir</span>
-              <ExternalLink className="size-4" aria-hidden="true" />
-            </a>
-          </div>
+          <button
+            type="button"
+            onClick={() => setAvisoVisible((v) => !v)}
+            aria-expanded={avisoVisible}
+            aria-label="Sobre esta demostración"
+            className={`rounded-full border p-2 transition-colors hover:border-acento hover:text-acento ${
+              avisoVisible ? "border-acento text-acento" : "border-white/15"
+            }`}
+          >
+            <Info className="size-4" aria-hidden="true" />
+          </button>
         </nav>
 
         {avisoVisible && (
           <div
             role="note"
-            className="flex items-start gap-3 border-t border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm text-white/80"
+            className="absolute top-full right-4 mt-2 flex w-[min(22rem,calc(100vw-2rem))] items-start gap-3 rounded-2xl border border-white/15 bg-[#161615] p-4 text-sm text-white/80 shadow-2xl"
           >
-            <Info className="mt-0.5 size-4 shrink-0 text-acento" aria-hidden="true" />
-            <div className="flex-1">
-              <p>
-                Es una demostración con datos ficticios: no se conecta a ningún servidor y no
-                guarda nada. Puedes registrarte, comprar y probar todo; al recargar la página vuelve
-                a empezar.
-                {reiniciada && (
-                  <span className="ml-2 font-medium text-acento">Demo reiniciada.</span>
-                )}
-              </p>
-              {cuentas.length > 0 && (
-                <div className="mt-2 flex flex-wrap items-center gap-2">
-                  <span className="text-white/70">Entrar con una cuenta de prueba:</span>
-                  {cuentas.map((c) => (
-                    <button
-                      key={c.correo}
-                      type="button"
-                      disabled={!cargado}
-                      aria-pressed={entroComo === c.rol}
-                      onClick={() => entrarComo(c)}
-                      className={`rounded-full border px-3 py-1 text-sm transition-colors disabled:opacity-40 ${
-                        entroComo === c.rol
-                          ? "border-acento bg-acento text-[#0b0b0a]"
-                          : "border-white/20 hover:border-acento hover:text-acento"
-                      }`}
-                    >
-                      Entrar como {c.rol.toLowerCase()}
-                    </button>
-                  ))}
-                  <span role="status" className="sr-only">
-                    {entroComo ? `Sesión iniciada como ${entroComo.toLowerCase()}` : ""}
-                  </span>
-                </div>
-              )}
-            </div>
+            <p className="flex-1">
+              Es una demostración con datos ficticios: no se conecta a ningún servidor y no guarda
+              nada. Puedes registrarte, comprar y probar todo; al recargar la página vuelve a
+              empezar.
+            </p>
             <button
               type="button"
               onClick={() => setAvisoVisible(false)}
@@ -194,18 +166,22 @@ export default function VisorDemo({ slug, titulo, demo, cuentas }: Props) {
         )}
       </header>
 
-      <main
-        className={`relative flex min-h-0 flex-1 justify-center bg-neutral-900 ${
-          celular ? "items-center overflow-auto p-6" : ""
-        }`}
-      >
-        <div
-          className={
-            celular
-              ? "relative h-full max-h-[844px] w-[390px] max-w-full overflow-hidden rounded-[2.5rem] border-[10px] border-neutral-800 bg-white shadow-2xl"
-              : "relative h-full w-full"
-          }
-        >
+      <main className="relative flex min-h-0 flex-1 bg-neutral-900">
+        <div className="relative h-full w-full">
+          <div
+            role="status"
+            className="pointer-events-none absolute inset-x-0 bottom-6 z-10 flex justify-center"
+          >
+            {anuncio && entroComo && (
+              <p
+                key={entroComo}
+                className="det-entra inline-flex items-center gap-2 rounded-full bg-[#0b0b0a] px-5 py-3 text-sm font-semibold shadow-2xl ring-1 ring-acento"
+              >
+                <Check className="size-4 text-acento" aria-hidden="true" />
+                Entraste como {entroComo}
+              </p>
+            )}
+          </div>
           {!cargado && (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#0b0b0a] text-center">
               <span
