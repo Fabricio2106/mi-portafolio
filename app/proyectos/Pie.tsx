@@ -5,8 +5,6 @@ import "./pie.css";
 
 // Mismo pie de página que la página principal: mismas columnas, enlaces y nombre gigante.
 const NOMBRE = "Fabricio";
-const WHATSAPP =
-  "https://wa.me/51954063407?text=Hola%20Fabricio%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto.";
 
 // Hora de Lima con segundos.
 function Reloj() {
@@ -61,10 +59,7 @@ export default function Pie() {
           </nav>
           <nav aria-label="Contacto">
             <span className="ft__h">Contacto</span>
-            <a href="mailto:fabricioorihuelafigueroa21@gmail.com">Correo</a>
-            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-              WhatsApp
-            </a>
+            <a href="/#contact">Formulario</a>
           </nav>
           <nav aria-label="En otros sitios">
             <span className="ft__h">Redes</span>
@@ -88,6 +83,13 @@ export default function Pie() {
               rel="noopener noreferrer"
             >
               X
+            </a>
+            <a
+              href="https://www.instagram.com/fabricio_ori21/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram
             </a>
           </nav>
           <div className="ft__loc">

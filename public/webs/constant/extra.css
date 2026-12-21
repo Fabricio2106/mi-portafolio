@@ -1318,3 +1318,518 @@ body.constant[data-tone="paper"] {
 .about__photo {
   isolation: isolate;
 }
+/* Contacto: redes a la izquierda y formulario a la derecha (se envía con EmailJS, ver contacto.js). */
+.ct__head .ct__links {
+  align-self: stretch;
+  margin-top: 14px;
+}
+.ct__form {
+  align-self: start;
+  gap: 22px;
+}
+.cf__field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cf__field > .k__mono,
+.cf__need > legend {
+  color: var(--dim);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.cf__field input,
+.cf__field textarea {
+  width: 100%;
+  padding: 15px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--fg) 5%, transparent);
+  color: var(--fg);
+  font: inherit;
+  font-size: 16px;
+  transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
+}
+.cf__field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+.cf__field input:hover,
+.cf__field textarea:hover {
+  border-color: color-mix(in srgb, var(--fg) 35%, transparent);
+}
+.cf__field input:focus,
+.cf__field textarea:focus {
+  outline: none;
+  border-color: var(--acc);
+  background: color-mix(in srgb, var(--acc) 7%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 18%, transparent);
+}
+[data-field][data-bad="1"] input,
+[data-field][data-bad="1"] textarea,
+.cf__need[data-bad="1"] .cf__chip span {
+  border-color: #ff6a55;
+}
+.cf__need {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.cf__need > legend {
+  margin-bottom: 12px;
+  padding: 0;
+}
+.cf__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.cf__chip {
+  position: relative;
+  cursor: pointer;
+}
+.cf__chip input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.cf__chip span {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: transform 0.4s var(--e-out), border-color 0.3s, background-color 0.3s, color 0.3s;
+}
+.cf__chip:hover span {
+  transform: translateY(-2px);
+  border-color: var(--fg);
+}
+.cf__chip input:checked + span {
+  border-color: var(--acc);
+  background: var(--acc);
+  color: #fff;
+}
+.cf__chip input:focus-visible + span {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+}
+.cf__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.cf__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s, transform 0.4s var(--e-out);
+}
+.cf__btn i {
+  font-style: normal;
+  transition: transform 0.4s var(--e-out);
+}
+.cf__btn:hover:not(:disabled) {
+  background: var(--acc);
+  color: #fff;
+}
+.cf__btn:hover:not(:disabled) i {
+  transform: translateX(6px);
+}
+.cf__btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+/* Contacto: tarjetas de redes con el color de cada marca, foco que sigue al cursor y pasos numerados. */
+.ct__links .ct__card {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ct__links .ct__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(260px circle at var(--mx) var(--my), color-mix(in srgb, var(--b) 38%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.ct__links .ct__card::after {
+  content: "↗";
+  margin-left: auto;
+  font-size: 22px;
+  opacity: 0;
+  transform: translate(-8px, 8px);
+  transition: opacity 0.35s, transform 0.5s var(--e-out);
+}
+.ct__links .ct__card[data-brand]:hover {
+  border-color: var(--b);
+  background: color-mix(in srgb, var(--b) 12%, var(--ghost));
+  box-shadow: 0 14px 36px -14px color-mix(in srgb, var(--b) 70%, transparent);
+}
+.ct__links .ct__card:hover::before {
+  opacity: 1;
+}
+.ct__links .ct__card:hover::after {
+  opacity: 1;
+  transform: none;
+}
+.ct__links .ct__card[data-brand]:hover .ct__ico {
+  background: var(--b);
+  color: #fff;
+  transform: scale(1.08) rotate(-6deg);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--b) 60%, transparent);
+}
+.ct__links .ct__card .ct__ico {
+  transition: background 0.3s, color 0.3s, transform 0.5s var(--e-out), box-shadow 0.4s;
+}
+.ct__links .ct__card[data-brand="x"]:hover {
+  border-color: #fff;
+}
+.ct__links .ct__card[data-brand="x"]:hover .ct__ico {
+  background: #000;
+  box-shadow: inset 0 0 0 1px #fff, 0 0 26px rgb(255 255 255 / 0.25);
+}
+.ct__links .ct__card[data-brand="instagram"]:hover .ct__ico {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+
+/* El formulario también tiene un foco suave que sigue al cursor. */
+.ct__form {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  overflow: hidden;
+}
+.ct__form > :not(.cf__trap) {
+  position: relative;
+  z-index: 1;
+}
+.ct__form::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx) var(--my), color-mix(in srgb, var(--acc) 14%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.ct__form:hover::before {
+  opacity: 1;
+}
+.cf__step,
+.cf__field > .k__mono,
+.cf__need > legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cf__step {
+  margin: 0;
+  color: var(--dim);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.cf__step b,
+.cf__need > legend b,
+.cf__field > .k__mono b {
+  color: var(--acc);
+  font-weight: 500;
+}
+.cf__step::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+@media (hover: none) {
+  .ct__links .ct__card::after {
+    opacity: 0.6;
+    transform: none;
+  }
+}
+
+/* Formulario de contacto: cabecera, campos con icono, opciones con icono y botón principal. */
+.cf__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cf__head b {
+  font-size: clamp(22px, 2vw, 30px);
+  letter-spacing: -0.03em;
+}
+.cf__head .k__mono {
+  color: var(--dim);
+}
+.cf__in {
+  position: relative;
+  display: block;
+}
+.cf__in svg {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 19px;
+  height: 19px;
+  transform: translateY(-50%);
+  color: var(--dim);
+  pointer-events: none;
+  transition: color 0.3s;
+}
+.cf__in input {
+  padding-left: 46px;
+}
+.cf__in:focus-within svg {
+  color: var(--acc);
+}
+.cf__field input::placeholder,
+.cf__field textarea::placeholder {
+  color: color-mix(in srgb, var(--fg) 30%, transparent);
+}
+.cf__count {
+  align-self: flex-end;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.cf__chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.cf__chip svg {
+  width: 17px;
+  height: 17px;
+}
+.ct__send {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+.cf__btn {
+  position: relative;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  padding: 19px 28px;
+  background: var(--acc);
+  color: #fff;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--acc) 80%, transparent);
+}
+.cf__btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.3) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--e-out);
+}
+.cf__btn:hover:not(:disabled) {
+  background: var(--acc);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px -12px color-mix(in srgb, var(--acc) 90%, transparent);
+}
+.cf__btn:hover:not(:disabled)::after {
+  transform: translateX(120%);
+}
+.cf__btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+.cf__note {
+  margin: 0;
+  color: var(--dim);
+  text-align: center;
+}
+
+/* Confirmación de envío: ocupa el mismo espacio que el formulario y permite escribir otro mensaje. */
+.ct__form[data-sent="1"] {
+  justify-content: center;
+}
+.ct__sent {
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 0;
+}
+.cf__ok {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 8px;
+  stroke: var(--acc);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cf__ok circle {
+  stroke-dasharray: 151;
+  stroke-dashoffset: 151;
+  animation: cf-trazo 0.8s var(--e-out) forwards;
+}
+.cf__ok path {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: cf-trazo 0.5s 0.5s var(--e-out) forwards;
+}
+@keyframes cf-trazo {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.cf__again {
+  margin-top: 14px;
+  padding: 14px 26px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.3s, background-color 0.3s, transform 0.4s var(--e-out);
+}
+.cf__again:hover {
+  border-color: var(--acc);
+  background: color-mix(in srgb, var(--acc) 14%, transparent);
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf__ok circle,
+  .cf__ok path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Confirmación de envío rediseñada: saludo con el nombre, resumen de lo enviado y entrada escalonada. */
+.ct__sent {
+  gap: 14px;
+}
+.cf__badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--acc) 14%, transparent);
+}
+.cf__badge::before,
+.cf__badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--acc);
+  opacity: 0;
+  animation: cf-onda 2.4s var(--e-out) infinite;
+}
+.cf__badge::after {
+  animation-delay: 1.2s;
+}
+@keyframes cf-onda {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+.cf__ok {
+  width: 56px;
+  height: 56px;
+  margin: 0;
+}
+.cf__gracias {
+  font-size: clamp(30px, 3.2vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.cf__gracias span {
+  color: var(--acc);
+}
+.cf__recibi {
+  max-width: 36ch;
+  font-size: 17px;
+}
+.cf__resumen {
+  width: 100%;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.cf__resumen li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cf__resumen li[hidden] {
+  display: none;
+}
+.cf__resumen i {
+  flex: none;
+  color: var(--dim);
+  font-style: normal;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.cf__resumen span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+  color: var(--fg);
+}
+.ct__form[data-sent="1"] .ct__sent > * {
+  opacity: 0;
+  animation: cf-sube 0.7s var(--e-out) forwards;
+}
+.ct__form[data-sent="1"] .ct__sent > :nth-child(2) { animation-delay: 0.25s; }
+.ct__form[data-sent="1"] .ct__sent > :nth-child(3) { animation-delay: 0.35s; }
+.ct__form[data-sent="1"] .ct__sent > :nth-child(4) { animation-delay: 0.45s; }
+.ct__form[data-sent="1"] .ct__sent > :nth-child(5) { animation-delay: 0.55s; }
+.ct__form[data-sent="1"] .ct__sent > :first-child { animation-delay: 0.05s; }
+@keyframes cf-sube {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf__badge::before,
+  .cf__badge::after {
+    animation: none;
+  }
+  .ct__form[data-sent="1"] .ct__sent > * {
+    animation: none;
+    opacity: 1;
+  }
+}
