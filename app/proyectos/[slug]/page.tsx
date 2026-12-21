@@ -2,7 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { CSSProperties } from "react";
+import { type CSSProperties, Suspense } from "react";
 import { GithubIcon } from "../../components/Iconos";
 import {
   obtenerProyecto,
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const ETIQUETA = "font-mono text-xs tracking-widest text-white/55 uppercase";
 
-export default async function DetalleProyecto({ params }: Props) {
+async function ContenidoProyecto({ params }: Props) {
   const { slug } = await params;
   const proyecto = obtenerProyecto(slug);
   if (!proyecto) notFound();
@@ -268,5 +268,15 @@ export default async function DetalleProyecto({ params }: Props) {
         <NavProyectos anterior={anterior} siguiente={siguiente} />
       </div>
     </article>
+  );
+}
+
+// La dirección (el nombre del proyecto) se lee dentro de un Suspense para que la estructura de la página
+// se pueda mostrar al instante mientras se resuelve.
+export default function DetalleProyecto({ params }: Props) {
+  return (
+    <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
+      <ContenidoProyecto params={params} />
+    </Suspense>
   );
 }
