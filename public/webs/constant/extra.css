@@ -1833,3 +1833,98 @@ body.constant[data-tone="paper"] {
     opacity: 1;
   }
 }
+
+/* Contacto: tamaños más contenidos para que el formulario y las redes se vean completos en una pantalla. */
+.ct {
+  padding-top: clamp(80px, 8vw, 130px);
+}
+.ct__grid {
+  align-items: start;
+  gap: clamp(32px, 5vw, 80px);
+}
+.ct__t {
+  font-size: clamp(56px, 7.2vw, 128px);
+}
+.ct__head {
+  gap: 20px;
+}
+.ct__sub {
+  font-size: 17px;
+}
+.ct__head .ct__links {
+  gap: 12px;
+  margin-top: 6px;
+}
+.ct__links .ct__card {
+  padding: 16px;
+  gap: 14px;
+}
+.ct__links .ct__ico {
+  width: 46px;
+  height: 46px;
+}
+.ct__form {
+  gap: 16px;
+  padding: clamp(22px, 2.2vw, 34px);
+}
+.cf__head b {
+  font-size: clamp(20px, 1.8vw, 26px);
+}
+.cf__field {
+  gap: 8px;
+}
+.cf__field input,
+.cf__field textarea {
+  padding: 12px 16px;
+  font-size: 15px;
+}
+.cf__in input {
+  padding-left: 44px;
+}
+.cf__field textarea {
+  min-height: 104px;
+}
+.cf__need > legend {
+  margin-bottom: 8px;
+}
+.cf__chip span {
+  padding: 8px 16px;
+  font-size: 15px;
+}
+.cf__btn {
+  padding: 16px 24px;
+  font-size: 16px;
+}
+.ct__send {
+  gap: 10px;
+}
+.ct__form .ct__row {
+  gap: 16px;
+}
+@media (max-height: 800px) and (min-width: 901px) {
+  .ct__t {
+    font-size: clamp(52px, 6.2vw, 100px);
+  }
+  .ct__form {
+    gap: 12px;
+  }
+  .cf__field textarea {
+    min-height: 84px;
+  }
+  .cf__note {
+    display: none;
+  }
+}
+
+/* En pantallas anchas, las redes bajan hasta alinearse con el final del formulario. */
+@media (min-width: 901px) {
+  .ct__grid {
+    align-items: stretch;
+  }
+  .ct__head {
+    justify-content: flex-start;
+  }
+  .ct__head .ct__links {
+    margin-top: auto;
+  }
+}
