@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { obtenerProyecto, proyectos } from "../../data/proyectos";
 import VisorDemo from "./VisorDemo";
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function PaginaDemo({ params }: Props) {
+async function ContenidoDemo({ params }: Props) {
   const { slug } = await params;
   const proyecto = obtenerProyecto(slug);
   if (!proyecto?.demo) notFound();
@@ -34,5 +35,21 @@ export default async function PaginaDemo({ params }: Props) {
       demo={proyecto.demo}
       cuentas={proyecto.cuentasDemo ?? []}
     />
+  );
+}
+
+// La dirección (el nombre del proyecto) se lee dentro de un Suspense para que la estructura de la página
+// se pueda mostrar al instante mientras se resuelve.
+export default function PaginaDemo({ params }: Props) {
+  return (
+    <Suspense
+      fallback={
+        <p role="status" className="p-6 text-sm text-white/70">
+          Cargando la demo…
+        </p>
+      }
+    >
+      <ContenidoDemo params={params} />
+    </Suspense>
   );
 }
