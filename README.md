@@ -69,7 +69,7 @@ public/         Archivos públicos: las capturas, las demos compiladas y los cer
 
 ## Contacto
 
-- Formulario en [fabricio-orihuela.vercel.app/#contact](https://fabricio-orihuela.vercel.app/#contact)
+- Formulario en [fabricio-orihuela.vercel.app/#contacto](https://fabricio-orihuela.vercel.app/#contacto)
 - LinkedIn: [fabricio-figueroa-184985397](https://www.linkedin.com/in/fabricio-figueroa-184985397)
 - X: [@FabriX2106](https://x.com/FabriX2106)
 - Instagram: [@fabricio_ori21](https://www.instagram.com/fabricio_ori21/)
