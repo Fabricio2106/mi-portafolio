@@ -51,13 +51,13 @@ export default function Navbar() {
     <header className="sticky top-0 z-10 border-b border-white/10 bg-oscuro/95 backdrop-blur">
       <nav
         aria-label="Principal"
-        className="mx-auto flex max-w-5xl flex-col items-center gap-2 px-6 py-3 sm:flex-row sm:justify-between sm:py-4">
-        <a href="#inicio" className="font-semibold text-acento">
+        className="mx-auto flex max-w-5xl flex-col items-center gap-2 px-4 py-2.5 sm:flex-row sm:justify-between sm:px-6 sm:py-4">
+        <a href="#inicio" className="hidden font-semibold text-acento sm:block">
           Fabricio Orihuela
         </a>
-        <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm sm:gap-x-6">
+        <ul className="-mx-4 flex w-[calc(100%+2rem)] gap-x-5 overflow-x-auto px-4 text-sm whitespace-nowrap [scrollbar-width:none] sm:mx-0 sm:w-auto sm:flex-wrap sm:justify-center sm:gap-x-6 sm:gap-y-1 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
           {enlaces.map((enlace) => (
-            <li key={enlace.id}>
+            <li key={enlace.id} className="shrink-0">
               <a
                 href={`#${enlace.id}`}
                 aria-current={activo === enlace.id ? "location" : undefined}

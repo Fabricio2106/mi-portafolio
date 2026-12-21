@@ -1928,3 +1928,8 @@ body.constant[data-tone="paper"] {
     margin-top: auto;
   }
 }
+
+/* Celulares: más aire entre la presentación y las tarjetas de proyectos */
+@media (max-width: 520px) {
+  .deck { margin-top: 28px; }
+}
