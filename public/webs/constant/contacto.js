@@ -2,12 +2,16 @@
    Las tres claves son públicas por diseño de EmailJS; el servicio solo acepta
    peticiones de los dominios permitidos en su panel. */
 (function () {
+  // Los enlaces antiguos en inglés redirigen a las secciones nuevas.
+  var viejos = { "#work": "#proyectos", "#about": "#sobre-mi", "#services": "#habilidades", "#contact": "#contacto", "#top": "#inicio" };
+  if (viejos[location.hash]) location.replace(location.pathname + viejos[location.hash]);
+
   var SERVICIO = "service_b4mujto";
   var PLANTILLA = "template_wgiuy9m";
   var CLAVE_PUBLICA = "IKF1rD0iM-JB6L3d_";
   var ESPERA_MS = 30000;
 
-  var form = document.getElementById("contact-form");
+  var form = document.getElementById("formulario-contacto");
   if (!form) return;
 
   var error = form.querySelector(".ct__err");

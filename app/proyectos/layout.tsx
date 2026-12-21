@@ -43,7 +43,7 @@ export default function ProyectosLayout({ children }: { children: ReactNode }) {
             </li>
             <li>
               <a
-                href="/#contact"
+                href="/#contacto"
                 className="rounded-full bg-[#ecebe6] px-4 py-2 font-medium text-[#0b0b0a] transition-opacity hover:opacity-90"
               >
                 Hablemos

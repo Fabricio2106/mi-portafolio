@@ -52,14 +52,14 @@ export default function Pie() {
         <div className="k-wrap ft__cols k__mono">
           <nav aria-label="Pie de página">
             <span className="ft__h">Navegar</span>
-            <a href="/#work">Proyectos</a>
-            <a href="/#about">Sobre mí</a>
-            <a href="/#services">Habilidades</a>
-            <a href="/#contact">Contacto</a>
+            <a href="/#proyectos">Proyectos</a>
+            <a href="/#sobre-mi">Sobre mí</a>
+            <a href="/#habilidades">Habilidades</a>
+            <a href="/#contacto">Contacto</a>
           </nav>
           <nav aria-label="Contacto">
             <span className="ft__h">Contacto</span>
-            <a href="/#contact">Formulario</a>
+            <a href="/#contacto">Formulario</a>
           </nav>
           <nav aria-label="En otros sitios">
             <span className="ft__h">Redes</span>
