@@ -79,9 +79,9 @@ export default function VisorDemo({ slug, titulo, demo, cuentas }: Props) {
       <header className="relative z-20 border-b border-white/10">
         <nav
           aria-label="Visor de la demo"
-          className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5"
+          className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 px-3 py-2 sm:px-4 sm:py-2.5"
         >
-          <div className="flex min-w-0 items-center gap-3">
+          <div className="flex min-w-0 flex-1 basis-0 items-center gap-3 lg:flex-none lg:basis-auto">
             <Link
               href={`/proyectos/${slug}`}
               className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-sm transition-colors hover:border-acento hover:text-acento"
@@ -104,7 +104,7 @@ export default function VisorDemo({ slug, titulo, demo, cuentas }: Props) {
               aria-label="Entrar con una cuenta de prueba"
               className="order-last flex w-full flex-wrap items-center justify-center gap-2 lg:order-none lg:w-auto"
             >
-              <span className="mr-1 text-sm font-semibold">
+              <span className="basis-full text-center text-xs font-semibold sm:mr-1 sm:basis-auto sm:text-sm">
                 {entroComo ? "Estás dentro como:" : "Elige con qué rol entrar:"}
               </span>
               {cuentas.map((c) => {
@@ -117,7 +117,7 @@ export default function VisorDemo({ slug, titulo, demo, cuentas }: Props) {
                     disabled={!cargado}
                     aria-pressed={activo}
                     onClick={() => entrarComo(c)}
-                    className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-40 ${
+                    className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[13px] font-semibold transition-all sm:px-4 sm:py-1.5 sm:text-sm duration-300 hover:-translate-y-0.5 disabled:opacity-40 ${
                       activo
                         ? "border-acento bg-acento text-white shadow-[0_0_22px_rgb(239_68_68/0.55)]"
                         : "border-acento/50 bg-acento/10 hover:border-acento hover:bg-acento/25"
