@@ -1,19 +1,8 @@
-import { Mail } from "lucide-react";
-import { WHATSAPP_URL } from "../data/contacto";
-import { GithubIcon, LinkedinIcon, WhatsappIcon, XIcon } from "./Iconos";
+import { INSTAGRAM_URL } from "../data/contacto";
+import { GithubIcon, InstagramIcon, LinkedinIcon, XIcon } from "./Iconos";
 import Titulo from "./Titulo";
 
 const contactos = [
-  {
-    texto: "WhatsApp",
-    href: WHATSAPP_URL,
-    Icono: WhatsappIcon,
-  },
-  {
-    texto: "fabricioorihuelafigueroa21@gmail.com",
-    href: "mailto:fabricioorihuelafigueroa21@gmail.com",
-    Icono: Mail,
-  },
   {
     texto: "LinkedIn",
     href: "https://www.linkedin.com/in/fabricio-figueroa-184985397",
@@ -28,6 +17,11 @@ const contactos = [
     texto: "X",
     href: "https://x.com/FabriX2106",
     Icono: XIcon,
+  },
+  {
+    texto: "Instagram",
+    href: INSTAGRAM_URL,
+    Icono: InstagramIcon,
   },
 ];
 
