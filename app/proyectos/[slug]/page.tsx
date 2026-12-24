@@ -11,7 +11,6 @@ import {
   proyectoSiguiente,
 } from "../../data/proyectos";
 import FondoMouse from "./FondoMouse";
-import CursorVuesax from "./CursorVuesax";
 import { Spot, Ventana } from "./Efectos";
 import IconoFuncion from "./IconoFuncion";
 import NavProyectos from "./NavProyectos";
@@ -57,7 +56,6 @@ async function ContenidoProyecto({ params }: Props) {
 
   return (
     <article className="relative overflow-hidden">
-      <CursorVuesax />
       <FondoMouse />
       {/* Fondo: puntos, manchas de luz que flotan */}
       <div

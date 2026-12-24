@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import Pie from "./Pie";
+import CursorVuesax from "../components/CursorVuesax";
+import Pie from "../components/Pie";
 
 // Mismas fuentes que la página principal (Cabinet Grotesk y JetBrains Mono, de Fontshare).
 const FUENTES =
@@ -16,6 +17,8 @@ export default function ProyectosLayout({ children }: { children: ReactNode }) {
     >
       <link rel="stylesheet" href={FUENTES} precedence="default" />
       <link rel="stylesheet" href={FUENTE_MONO} precedence="default" />
+
+      <CursorVuesax />
 
       <a
         href="#contenido"
